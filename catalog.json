@@ -33,6 +33,220 @@
       }
     },
     {
+      "slug": "google-in-in-app-browsers",
+      "title": "Google in in-app browsers",
+      "updatedAt": "2026-12-11T12:38:37Z",
+      "date": "2026-12-11",
+      "views": [
+        {
+          "label": "Phone",
+          "pdf": "gallery/google-in-in-app-browsers/phone.pdf",
+          "viewer": "view/google-in-in-app-browsers-phone.html",
+          "sha256": "389cbaa79ab671e34f4bfa67131dd5e2d8fff77608f5d1a211a304230d28e304",
+          "bytes": 341810
+        },
+        {
+          "label": "Laptop",
+          "pdf": "gallery/google-in-in-app-browsers/laptop.pdf",
+          "viewer": "view/google-in-in-app-browsers-laptop.html",
+          "sha256": "4e86f540785f04a120a25501c7894a482105e0f9f961067548cd6593d9070a5f",
+          "bytes": 356059
+        }
+      ],
+      "poster": {
+        "path": "gallery/google-in-in-app-browsers/poster.jpg",
+        "sha256": "2b5eb68ad32d9798e67407a957e0ac15aabb5c2b0983f30c139158ad2922c25a",
+        "bytes": 67414
+      }
+    },
+    {
+      "slug": "where-people-find-zefxi",
+      "title": "Where people find Zefxi",
+      "updatedAt": "2026-12-11T12:26:15Z",
+      "date": "2026-12-11",
+      "views": [
+        {
+          "label": "Phone",
+          "pdf": "gallery/where-people-find-zefxi/phone.pdf",
+          "viewer": "view/where-people-find-zefxi-phone.html",
+          "sha256": "cca74422d3602d96748017c1eeb3b0a3a940769eb830bb0672b60e3ac711dbb8",
+          "bytes": 457686
+        },
+        {
+          "label": "Laptop",
+          "pdf": "gallery/where-people-find-zefxi/laptop.pdf",
+          "viewer": "view/where-people-find-zefxi-laptop.html",
+          "sha256": "c4b33ca0fdb11ed9e03e0593ce46279c05ea5973d237d3a1fee5105222162739",
+          "bytes": 495922
+        }
+      ],
+      "poster": {
+        "path": "gallery/where-people-find-zefxi/poster.jpg",
+        "sha256": "c68bac102b2c173c2eef20920ca1fd1bc05a2478c97a7524eaa1182b7c7c0f97",
+        "bytes": 61497
+      }
+    },
+    {
+      "slug": "one-fish-journey-built",
+      "title": "One fish journey, built",
+      "updatedAt": "2026-12-11T11:55:39Z",
+      "date": "2026-12-11",
+      "views": [
+        {
+          "label": "Phone",
+          "pdf": "gallery/one-fish-journey-built/phone.pdf",
+          "viewer": "view/one-fish-journey-built-phone.html",
+          "sha256": "abe89147fe3f14bc6edf38823e50bc787a0d35745d7e969a11085252a2203c1c",
+          "bytes": 276820
+        },
+        {
+          "label": "Laptop",
+          "pdf": "gallery/one-fish-journey-built/laptop.pdf",
+          "viewer": "view/one-fish-journey-built-laptop.html",
+          "sha256": "d54d599aeffb023ea319c60baedc98cc909aefabe94cfc61382389cb9cf808dc",
+          "bytes": 674507
+        }
+      ],
+      "poster": {
+        "path": "gallery/one-fish-journey-built/poster.jpg",
+        "sha256": "75f9ec111d1f9f07e7e972ca387410871d2ec1cc259f87ee81301426a07ad7dd",
+        "bytes": 36700
+      }
+    },
+    {
+      "slug": "lessons-decided-76d7e7b6",
+      "title": "Lessons, decided",
+      "updatedAt": "2026-12-11T09:29:49Z",
+      "date": "2026-12-11",
+      "views": [],
+      "html": {
+        "entry": "artifacts/R7dt8RDF145KJCP6D11qDX/index.html",
+        "files": [
+          {
+            "path": "artifacts/R7dt8RDF145KJCP6D11qDX/assets/font-5fcf12a9b5b175ca.ttf",
+            "sha256": "5fcf12a9b5b175ca924741c0a45714c7f5985667f49dadac1f4ad3cc63e6c0f0",
+            "bytes": 72444
+          },
+          {
+            "path": "artifacts/R7dt8RDF145KJCP6D11qDX/assets/font-6383bd9f81e56d61.ttf",
+            "sha256": "6383bd9f81e56d61139884d8e42cb7b2146a11dde4efde55c8bff1e4c2c0bbe8",
+            "bytes": 96832
+          },
+          {
+            "path": "artifacts/R7dt8RDF145KJCP6D11qDX/assets/font-7b99138ffa3baab8.ttf",
+            "sha256": "7b99138ffa3baab8616d8491dc6d75961c5ae568b206c5031fbc7bb127385428",
+            "bytes": 666632
+          },
+          {
+            "path": "artifacts/R7dt8RDF145KJCP6D11qDX/assets/font-d846bf4ff042a2d9.ttf",
+            "sha256": "d846bf4ff042a2d9ff27109aeaf64228c94d88ab6cf7ba4ac6bacff018e73f34",
+            "bytes": 96728
+          },
+          {
+            "path": "artifacts/R7dt8RDF145KJCP6D11qDX/index.html",
+            "sha256": "d6d3dc4f979f808173b209eb2ac0ea6f75f3684e8530f16848220d393ea7d012",
+            "bytes": 80042
+          }
+        ]
+      }
+    },
+    {
+      "slug": "spacing-fixes",
+      "title": "Spacing fixes",
+      "updatedAt": "2026-12-11T09:28:52Z",
+      "date": "2026-12-11",
+      "views": [
+        {
+          "label": "Phone",
+          "pdf": "gallery/spacing-fixes/phone.pdf",
+          "viewer": "view/spacing-fixes-phone.html",
+          "sha256": "aebf1a76efff49fe2e34a5b8b915ab4608a59ce612599bb7eb594e3e75997bbf",
+          "bytes": 359830
+        },
+        {
+          "label": "Laptop",
+          "pdf": "gallery/spacing-fixes/laptop.pdf",
+          "viewer": "view/spacing-fixes-laptop.html",
+          "sha256": "047b231419629829789cec6572a6528d14617907d65def57121c7c0dd3a6797d",
+          "bytes": 515703
+        }
+      ],
+      "poster": {
+        "path": "gallery/spacing-fixes/poster.jpg",
+        "sha256": "0a3ab26b66d8f9f76955b225fd80db64be0f721048b9a9ae47e6f198d30a4f2b",
+        "bytes": 56157
+      }
+    },
+    {
+      "slug": "zefxi-all-fronts-3ac24b7c",
+      "title": "Zefxi, all fronts",
+      "updatedAt": "2026-12-10T20:46:43Z",
+      "date": "2026-12-10",
+      "views": [],
+      "html": {
+        "entry": "artifacts/AF6g6bafTfAxGxti9yFTAQ/index.html",
+        "files": [
+          {
+            "path": "artifacts/AF6g6bafTfAxGxti9yFTAQ/assets/font-5fcf12a9b5b175ca.ttf",
+            "sha256": "5fcf12a9b5b175ca924741c0a45714c7f5985667f49dadac1f4ad3cc63e6c0f0",
+            "bytes": 72444
+          },
+          {
+            "path": "artifacts/AF6g6bafTfAxGxti9yFTAQ/assets/font-6383bd9f81e56d61.ttf",
+            "sha256": "6383bd9f81e56d61139884d8e42cb7b2146a11dde4efde55c8bff1e4c2c0bbe8",
+            "bytes": 96832
+          },
+          {
+            "path": "artifacts/AF6g6bafTfAxGxti9yFTAQ/assets/font-7b99138ffa3baab8.ttf",
+            "sha256": "7b99138ffa3baab8616d8491dc6d75961c5ae568b206c5031fbc7bb127385428",
+            "bytes": 666632
+          },
+          {
+            "path": "artifacts/AF6g6bafTfAxGxti9yFTAQ/assets/font-d846bf4ff042a2d9.ttf",
+            "sha256": "d846bf4ff042a2d9ff27109aeaf64228c94d88ab6cf7ba4ac6bacff018e73f34",
+            "bytes": 96728
+          },
+          {
+            "path": "artifacts/AF6g6bafTfAxGxti9yFTAQ/index.html",
+            "sha256": "c7a32404c94f7ea4f10855f13de8999b1289a39f090f39c44b137e9cef4013c1",
+            "bytes": 30059
+          }
+        ]
+      }
+    },
+    {
+      "slug": "zefxi-launch-proposal-b458f1ed",
+      "title": "Zefxi launch proposal",
+      "updatedAt": "2026-12-09T17:08:55Z",
+      "date": "2026-12-09",
+      "views": [],
+      "html": {
+        "entry": "artifacts/1b2QKXDfWN1kfR9MiCdUWf/index.html",
+        "files": [
+          {
+            "path": "artifacts/1b2QKXDfWN1kfR9MiCdUWf/assets/font-5fcf12a9b5b175ca.ttf",
+            "sha256": "5fcf12a9b5b175ca924741c0a45714c7f5985667f49dadac1f4ad3cc63e6c0f0",
+            "bytes": 72444
+          },
+          {
+            "path": "artifacts/1b2QKXDfWN1kfR9MiCdUWf/assets/font-6383bd9f81e56d61.ttf",
+            "sha256": "6383bd9f81e56d61139884d8e42cb7b2146a11dde4efde55c8bff1e4c2c0bbe8",
+            "bytes": 96832
+          },
+          {
+            "path": "artifacts/1b2QKXDfWN1kfR9MiCdUWf/assets/font-d846bf4ff042a2d9.ttf",
+            "sha256": "d846bf4ff042a2d9ff27109aeaf64228c94d88ab6cf7ba4ac6bacff018e73f34",
+            "bytes": 96728
+          },
+          {
+            "path": "artifacts/1b2QKXDfWN1kfR9MiCdUWf/index.html",
+            "sha256": "d15d8662dd799638c993cac8a4f27c940ab4ec3e4adfdc5f4bb2bf9a49b326bc",
+            "bytes": 52925
+          }
+        ]
+      }
+    },
+    {
       "slug": "zefxi-one-plan-b397f578",
       "title": "Zefxi, one plan",
       "updatedAt": "2026-12-09T14:27:04Z",
@@ -92,6 +306,38 @@
             "path": "artifacts/8nQHmqMdZHgUHgwNwnTCj2/index.html",
             "sha256": "1c2cced4ea90ac9fc890b22bef28699927f81b277cdeebc19ddba0b39d0f04a4",
             "bytes": 6379
+          }
+        ]
+      }
+    },
+    {
+      "slug": "zefxi-business-plan-280d654e",
+      "title": "Zefxi business plan",
+      "updatedAt": "2026-12-09T14:19:49Z",
+      "date": "2026-12-09",
+      "views": [],
+      "html": {
+        "entry": "artifacts/B2HZYNvvzs9hofutNuUX1y/index.html",
+        "files": [
+          {
+            "path": "artifacts/B2HZYNvvzs9hofutNuUX1y/assets/font-5fcf12a9b5b175ca.ttf",
+            "sha256": "5fcf12a9b5b175ca924741c0a45714c7f5985667f49dadac1f4ad3cc63e6c0f0",
+            "bytes": 72444
+          },
+          {
+            "path": "artifacts/B2HZYNvvzs9hofutNuUX1y/assets/font-6383bd9f81e56d61.ttf",
+            "sha256": "6383bd9f81e56d61139884d8e42cb7b2146a11dde4efde55c8bff1e4c2c0bbe8",
+            "bytes": 96832
+          },
+          {
+            "path": "artifacts/B2HZYNvvzs9hofutNuUX1y/assets/font-d846bf4ff042a2d9.ttf",
+            "sha256": "d846bf4ff042a2d9ff27109aeaf64228c94d88ab6cf7ba4ac6bacff018e73f34",
+            "bytes": 96728
+          },
+          {
+            "path": "artifacts/B2HZYNvvzs9hofutNuUX1y/index.html",
+            "sha256": "33949e717e482ec8c8d80d43577ffd35961998a5dbdbb9bf73b5070fffbea038",
+            "bytes": 17949
           }
         ]
       }

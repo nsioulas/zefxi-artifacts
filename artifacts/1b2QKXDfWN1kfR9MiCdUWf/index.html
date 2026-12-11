@@ -1,0 +1,501 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; script-src 'sha256-5SYKFKzo+hBpYZspXNIUKDd+snm48u5oNkmrh12dwgc='"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Zefxi launch proposal</title>
+
+
+<style>
+@font-face { font-family: 'ZefxiBrand'; src: url(assets/font-5fcf12a9b5b175ca.ttf) format('truetype'); font-weight: 300; font-style: normal; }
+@font-face { font-family: 'ZefxiUi'; src: url(assets/font-6383bd9f81e56d61.ttf) format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'ZefxiUi'; src: url(assets/font-d846bf4ff042a2d9.ttf) format('truetype'); font-weight: 300; font-style: normal; }
+* { font-optical-sizing: none; font-synthesis: none; }
+h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, figure, figcaption, blockquote, small, button, input, select, textarea, label, th, td, caption { font: inherit; margin: 0; }
+body { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 21px; font-weight: 400; letter-spacing: 0px; }
+.type-display { font-family: ZefxiBrand, serif; font-size: 26px; line-height: 30px; font-weight: 300; letter-spacing: 0px; }
+.type-section { font-family: ZefxiBrand, serif; font-size: 19px; line-height: 24px; font-weight: 300; letter-spacing: 0px; }
+.type-read { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0px; }
+.type-body { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 21px; font-weight: 400; letter-spacing: 0px; }
+.type-label { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 19px; font-weight: 400; letter-spacing: 0px; }
+.type-caption { font-family: ZefxiUi, sans-serif; font-size: 12px; line-height: 16px; font-weight: 300; letter-spacing: 0px; }
+.type-fine { font-family: ZefxiUi, sans-serif; font-size: 11px; line-height: 15px; font-weight: 300; letter-spacing: 0px; }
+</style>
+<style>
+
+:root{--bg:#faf9f5;--ink:#141413;--soft:#4a4945;--faint:#706f69;--rule:#e3e1da;--flag:#8f4c2e;--tint:#efeee8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141413;--ink:#f7f6f1;--soft:#c9c7c0;--faint:#a09e97;--rule:#2f2e2b;--flag:#e7a185;--tint:#22221f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141413;--ink:#f7f6f1;--soft:#c9c7c0;--faint:#a09e97;--rule:#2f2e2b;--flag:#e7a185;--tint:#22221f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--flag);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:2px;padding-left:max(calc(5vw - 12px),4px,env(safe-area-inset-left,0px));padding-right:max(calc(5vw - 12px),4px,env(safe-area-inset-right,0px))}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:var(--soft);text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=true]{color:var(--ink);background:var(--tint)}
+section{padding-block:clamp(28px,4.5vw,52px);border-top:1px solid var(--rule)}
+section:first-child{border-top:0}
+.row{display:grid;gap:20px}
+h1,h2{text-wrap:balance}
+ul,ol{list-style:none;margin:0;padding:0}
+li{position:relative;padding-left:20px}
+li::before{content:"";position:absolute;left:3px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--faint)}
+.plain{display:grid;gap:12px}
+.lbl{color:var(--faint);margin-top:20px}
+.ans{margin-top:6px}
+.src{color:var(--faint);margin-top:4px}
+.src a,.why a{color:var(--soft);text-decoration-color:var(--faint)}
+.src a:hover,.why a:hover{color:var(--ink)}
+.flag{color:var(--flag)}
+.why{display:block;color:var(--faint);margin-top:2px}
+.grp{margin-top:28px;margin-bottom:10px;color:var(--faint)}
+.grp:first-child{margin-top:0}
+.one{margin-top:24px;padding-top:16px;border-top:1px solid var(--rule)}
+.one .lbl{margin-top:0}
+ol.num{display:grid;gap:14px;counter-reset:c var(--from,0)}
+ol.num li{padding-left:34px}
+ol.num li::before{counter-increment:c;content:counter(c);background:none;width:auto;height:auto;left:0;top:0;color:var(--flag);border-radius:0}
+ol.num.tight{gap:12px}
+.front{display:grid;gap:10px}
+.front li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding-left:0}
+.front li::before{display:none}
+.k{color:var(--faint);padding-top:3px}
+.tbl{border:1px solid var(--rule);border-radius:12px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--rule);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+thead th{border-top:0;color:var(--faint)}
+th:first-child,td:first-child{color:var(--flag);width:84px}
+thead th:first-child{color:var(--faint)}
+.note{color:var(--faint);margin-top:12px}
+@media(min-width:900px){
+  nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:2}
+  html{scroll-padding-top:120px}
+  .row{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);column-gap:56px}
+  .side{position:sticky;top:112px;align-self:start}
+  .row.wide{grid-template-columns:minmax(0,1fr)}
+  .row.wide .side{position:static}
+}
+@media(max-width:899px){
+  .tbl{border:0;border-radius:0}
+  table,tbody,tr,td{display:block;width:auto}
+  thead{display:none}
+  tr{padding:14px 0;border-top:1px solid var(--rule)}
+  tr:first-child{border-top:0;padding-top:0}
+  td,td:first-child{border:0;padding:2px 0;width:auto}
+  td:empty{display:none}
+  td[data-l]::before{content:attr(data-l) ": ";color:var(--faint)}
+  td:first-child::before{content:"Week of ";color:var(--flag)}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<nav aria-label="Sections"><div class="wrap">
+<a class="type-label" href="#goal">The goal</a>
+<a class="type-label" href="#logic">What was wrong</a>
+<a class="type-label" href="#plans">The first plans</a>
+<a class="type-label" href="#campus">Campus</a>
+<a class="type-label" href="#links">Links</a>
+<a class="type-label" href="#venues">Venues</a>
+<a class="type-label" href="#app">The app</a>
+<a class="type-label" href="#grows">How it grows</a>
+<a class="type-label" href="#measure">The measure</a>
+<a class="type-label" href="#weeks">Week by week</a>
+<a class="type-label" href="#changes">What to change</a>
+<a class="type-label" href="#open-questions">Open questions</a>
+<a class="type-label" href="#evidence">Evidence</a>
+<a class="type-label" href="#not-found">Not found</a>
+<a class="type-label" href="#fixed">Conflicts fixed</a>
+</div></nav>
+<main class="wrap">
+
+<section id="goal" class="row">
+<div class="side">
+<h1 class="type-display">Connect people who share an interest</h1>
+<p class="type-caption lbl">The goal</p>
+<p class="type-section ans">Everything below is judged by this.</p>
+<p class="type-caption note">Version 10, 9 December 2026. Version 9 held 33 conflicts: 28 are fixed here and 5 are yours, as the five open questions.</p>
+</div>
+<div>
+<p class="type-caption lbl" style="margin-top:0;margin-bottom:12px">The path</p>
+<ol class="num">
+<li class="type-section">You say what you are into.</li>
+<li class="type-section">You see who nearby shares it, and the plans on it.</li>
+<li class="type-section">You meet at a plan, strangers included.</li>
+<li class="type-section">You meet the same people again.</li>
+</ol>
+<div class="one">
+<p class="type-caption lbl">The one measure</p>
+<p class="type-section ans">People who met someone new through a shared interest, and then met them again.</p>
+</div>
+</div>
+</section>
+
+<section id="logic" class="row">
+<div class="side">
+<h2 class="type-display">What was wrong, and what replaces it</h2>
+<p class="type-caption lbl">Structure and logic</p>
+<p class="type-section ans">Version 9 rested on three things you had said no to, and it left out what is proven to work.</p>
+</div>
+<div>
+<ol class="num tight">
+<li class="type-body">It stood on one plan, your friends and you as host. You had refused or never agreed to each. Now: a few plans, hosted by clubs that already meet.</li>
+<li class="type-body">It asked for app work that is already built, and left out the door that is not. Now: five real changes, the door first.</li>
+<li class="type-body">It chose the interest by club size, which counts people who already meet. Now: your pick first, then what people themselves pick.</li>
+<li class="type-body">Its dates and numbers disagreed with each other. Now: one calendar and one set of numbers.</li>
+<li class="type-body">It dropped your own channels and had no way to grow past the first room. Now: Instagram, LinkedIn and posters are back, and the proven steps from 15 people to 1,000 are in.</li>
+</ol>
+<p class="type-caption note">Each line is spelled out under <a href="#fixed">Conflicts fixed</a>. Your next step is question 1.</p>
+</div>
+</section>
+
+<section id="plans" class="row">
+<div class="side">
+<h2 class="type-display">The first plans</h2>
+<p class="type-caption lbl">How it connects people who share an interest</p>
+<p class="type-section ans">A few plans, one interest each, held where a club already meets on it. Newcomers who share the interest join there.</p>
+</div>
+<div>
+<ul class="front">
+<li class="type-body"><span class="type-caption k">Do</span><span>Plant three plans, not one. Each is one session of an Imperial club, listed as a plan on its interest. This term they are for Imperial students: the clubs’ pages say sessions are only for members of the Union.</span></li>
+<li class="type-body"><span class="type-caption k">Do</span><span>The club’s own organiser hosts, at the club’s hour and in its room. Every free start found had a known person among people who knew them. Nothing rests on your friends.</span></li>
+<li class="type-body"><span class="type-caption k">Do</span><span>Each plan keeps its club’s rhythm. Tabletop Gaming plays board games every Monday at 6pm; Book Club meets monthly; Fellwanderers run day hikes. A weekly one comes first: one fixed slot gathers a small crowd, and a choice of dates splits it.</span></li>
+<li class="type-body"><span class="type-caption k">Do</span><span>Each plan has 12 seats, for six newcomers at the table: about half of those who join a free plan come (estimate).</span></li>
+<li class="type-body"><span class="type-caption k">Do</span><span>The host greets each newcomer and introduces them. Before people leave, the host adds the next date.</span></li>
+<li class="type-body"><span class="type-caption k">Do</span><span>Anyone can start a plan of their own from the first day. We plant a fourth only when ten people have picked an interest that has no plan (estimate).</span></li>
+<li class="type-body"><span class="type-caption k">Who</span><span>The clubs’ organisers host. Who asks them is question 1.</span></li>
+<li class="type-body"><span class="type-caption k">When</span><span>Clubs asked at the fair. First plans in the week of 25 January. The weekly ones run to the week of 15 March.</span></li>
+<li class="type-body"><span class="type-caption k">Cost</span><span>Nothing to Zefxi. A club may ask a newcomer for its membership: £5 at Tabletop Gaming and Book Club, £15 at Fellwanderers.</span></li>
+<li class="type-body"><span class="type-caption k">Worked if</span><span>At each plan, people who did not know each other have met, and some are at the next one together.</span></li>
+<li class="type-body"><span class="type-caption k">If not</span><span>If no club agrees, the first plans are the ones people start themselves, and one you organise if you choose (your idea of 17 September).</span></li>
+</ul>
+</div>
+</section>
+
+<section id="campus" class="row">
+<div class="side">
+<h2 class="type-display">Campus</h2>
+<p class="type-caption lbl">How it connects people who share an interest</p>
+<p class="type-section ans">People who share an interest already gather around its club. They hear of the plan there.</p>
+</div>
+<div>
+<ul class="front">
+<li class="type-body"><span class="type-caption k">Do</span><span>At the Welcome Back Fair, ask the committees of the three interests in person: may one session appear as a plan, and may a newcomer come once before joining the club?</span></li>
+<li class="type-body"><span class="type-caption k">Do</span><span>Speak for five minutes at each club’s session. People join on their phones in the room, beside others who share the interest. Joining is offered, never pressed.</span></li>
+<li class="type-body"><span class="type-caption k">Do</span><span>One student in each club posts each plan in that club’s chats. Unpaid.</span></li>
+<li class="type-body"><span class="type-caption k">Do</span><span>Each club tells its own members about its own session, with the plan’s link. No agreement, no list handed over, no fee.</span></li>
+<li class="type-body"><span class="type-caption k">Do</span><span>Instagram and LinkedIn, free posts only. One post for each plan: its interest, day, time and place.</span></li>
+<li class="type-body"><span class="type-caption k">Do</span><span>Every post, poster or message is shown to you first. Nothing goes out without your yes to those exact words.</span></li>
+<li class="type-body"><span class="type-caption k">Who</span><span>Whoever question 1 names, at the fair and the talks. The clubs, to their members.</span></li>
+<li class="type-body"><span class="type-caption k">When</span><span>The fair is on Tuesday 19 January, 10:00 to 16:00, in the Queen’s Tower Rooms. Talks from the first sessions. Posts go out the week before each plan.</span></li>
+<li class="type-body"><span class="type-caption k">Cost</span><span>Nothing. Posters would be the first money spent: question 4.</span></li>
+<li class="type-body"><span class="type-caption k">Worked if</span><span>People the club did not already have come to its plan.</span></li>
+</ul>
+</div>
+</section>
+
+<section id="links" class="row">
+<div class="side">
+<h2 class="type-display">Plan links</h2>
+<p class="type-caption lbl">How it connects people who share an interest</p>
+<p class="type-section ans">A plan’s link carries its interest. It travels between people who share it.</p>
+</div>
+<div>
+<ul class="front">
+<li class="type-body"><span class="type-caption k">Do</span><span>Each plan’s link opens the plan before any sign-up. This is built.</span></li>
+<li class="type-body"><span class="type-caption k">Do</span><span>Whoever joins can invite one person from inside the plan, and pass the link on in the chats they are in. Both are built. Offered, not required.</span></li>
+<li class="type-body"><span class="type-caption k">Do</span><span>Those who came are asked first about the next date. This is built.</span></li>
+<li class="type-body"><span class="type-caption k">Who</span><span>The people at each plan.</span></li>
+<li class="type-body"><span class="type-caption k">When</span><span>From the first plans.</span></li>
+<li class="type-body"><span class="type-caption k">Cost</span><span>Nothing.</span></li>
+<li class="type-body"><span class="type-caption k">Worked if</span><span>Someone arrives through a link from a person they did not come with.</span></li>
+</ul>
+</div>
+</section>
+
+<section id="venues" class="row">
+<div class="side">
+<h2 class="type-display">Venues</h2>
+<p class="type-caption lbl">How it connects people who share an interest</p>
+<p class="type-section ans">A plan needs a place. A place needs no deal until a group meets there.</p>
+</div>
+<div>
+<ul class="front">
+<li class="type-body"><span class="type-caption k">Do</span><span>The first plans meet where their clubs already meet.</span></li>
+<li class="type-body"><span class="type-caption k">Do</span><span>A café or pub is asked in person once a plan has met there three times: one fixed day, the number of people, each buys their own. No fee either way this term.</span></li>
+<li class="type-body"><span class="type-caption k">Do</span><span>Your yes of 23 November is kept: one weekly café table, 12 seats, free, by hand for eight weeks. It starts with the first plan that wants a café.</span></li>
+<li class="type-body"><span class="type-caption k">Who</span><span>You.</span></li>
+<li class="type-body"><span class="type-caption k">When</span><span>From the week of 15 February at the earliest. Sooner is question 5.</span></li>
+<li class="type-body"><span class="type-caption k">Cost</span><span>Nothing.</span></li>
+<li class="type-body"><span class="type-caption k">Worked if</span><span>A group on one interest has a place that expects it.</span></li>
+</ul>
+</div>
+</section>
+
+<section id="app" class="row">
+<div class="side">
+<h2 class="type-display">The app</h2>
+<p class="type-caption lbl">How it connects people who share an interest</p>
+<p class="type-section ans">Most of the path is built. Five changes are left, each a preview for you before any build.</p>
+</div>
+<div>
+<p class="type-caption grp">Built already</p>
+<ul class="plain">
+<li class="type-body">Sign-up asks your interests on its first page.</li>
+<li class="type-body">Repeat is the organiser’s choice, off unless chosen, and each date is its own plan.</li>
+<li class="type-body">With a seat you see the exact place and how to find the group.</li>
+<li class="type-body">The host checks people in at the door.</li>
+<li class="type-body">People is the first screen, with Plans beside it. It stays so: friends at the beginning, as you asked.</li>
+</ul>
+<p class="type-caption grp">The five changes, in order</p>
+<ol class="num tight">
+<li class="type-body">The door from a plan link. Today it is about 31 screens with nine answers required. Proposed: a first name, a birthday and an email, then the seat, and the plan gives you its interest. No question is removed: the rest become optional, to change later.<span class="type-caption why">Follows: Luma seats a guest on a name and an email. Bumble For Friends and Facebook do not, so it needs your word: its preview, and question 3.</span></li>
+<li class="type-body">“Start a plan” first shows the open plans on that interest, with “start a new one” under them.<span class="type-caption why">Follows: your idea of 9 December, and Bumble For Friends: “If there aren’t any Groups in your area yet, you can always create your own”.</span></li>
+<li class="type-body">Nothing nearby yet. When no plan or person shares your interest, the app says so, shows the nearest plan and offers to tell you when one appears.<span class="type-caption why">Follows: no real screen read yet. The researcher reads them before the preview.</span></li>
+<li class="type-body">This week’s plans show on zefxi.com with no account.<span class="type-caption why">Follows: Meetup and Luma list what is on before they ask who you are. Bumble For Friends and Timeleft do not.</span></li>
+<li class="type-body">Those who came to a plan are reminded before each next date.<span class="type-caption why">Follows: Meetup shares each date of a repeating event with its members again 6 days and 1 day before.</span></li>
+</ol>
+<p class="type-caption grp">Not changed</p>
+<ul class="plain">
+<li class="type-body">No “a plan or a friend?” question at sign-up. No app found asks it, and both are on the first screens.</li>
+<li class="type-body">Nothing is hidden. Voting on a day, time or place is not built.</li>
+<li class="type-body">Android has the app by link. An iPhone opens zefxi.com with the same screens until there is a crowd.</li>
+</ul>
+<p class="type-caption grp">Before anyone is asked to join</p>
+<ul class="plain">
+<li class="type-body">The release lead proves that the sign-up email arrives and that the nightly backup has no gaps. It missed 5 to 7 December.</li>
+<li class="type-body">Release 18, built and waiting since 8 December, goes out on your OK.</li>
+<li class="type-body">If change 1 is not out when the plans start, they still run: people join through today’s sign-up, or the host takes names at the table.</li>
+</ul>
+</div>
+</section>
+
+<section id="grows" class="row">
+<div class="side">
+<h2 class="type-display">How it grows</h2>
+<p class="type-caption lbl">Proven elsewhere, in this order</p>
+<p class="type-section ans">The same loop each time: an interest, a host, a plan, the measure. Then the next interest, then the next campus.</p>
+</div>
+<div>
+<ul class="front">
+<li class="type-body"><span class="type-caption k">First 15</span><span>Three planted plans, each with a known host. parkrun began with 13 runners, and its founder knew about eight of them.</span></li>
+<li class="type-body"><span class="type-caption k">First 100</span><span>Talks at club sessions, with people joining in the room, and one student per club posting in its chats. Tinder’s chapter talks had members install it in the room; by the end of that tour it had almost 15,000 users. At Saturn’s first school more than half joined within three hours.</span></li>
+<li class="type-body"><span class="type-caption k">First 1,000</span><span>The groups’ own lists and chats, each message naming one plan with its day, time and place. Facebook reached 1,000 at Dartmouth three hours after one Student Assembly email. At Imperial a club’s email for a company is paid sponsorship, so that one channel waits for a crowd.</span></li>
+<li class="type-body"><span class="type-caption k">The rule</span><span>A new interest opens at ten people who picked it and a host. A new campus opens when this one passes the measure. Nextdoor opened a neighbourhood at 10 committed members; parkrun opened a second event only when the first had passed 300.</span></li>
+<li class="type-body"><span class="type-caption k">Later</span><span>At about twenty plans a week (estimate), a new plan joins the list with its first joiners, as Bumble For Friends does with new groups.</span></li>
+<li class="type-body"><span class="type-caption k">Left out</span><span>What failed for others: many places spread thin (Timeleft cut back from 325 cities to about 220), charging organisers (Meetup lost 95% of its activity), and attention with nothing regular to return to (Thursday closed its app).</span></li>
+</ul>
+</div>
+</section>
+
+<section id="measure" class="row">
+<div class="side">
+<h2 class="type-display">The one measure</h2>
+<p class="type-caption lbl">It replaces “who came back”</p>
+<p class="type-section ans">People who met someone new through a shared interest, and then met them again.</p>
+</div>
+<div>
+<ul class="front">
+<li class="type-body"><span class="type-caption k">Counts</span><span>Two people who did not know each other before a plan, and were both at a later one. The host is not counted.</span></li>
+<li class="type-body"><span class="type-caption k">How</span><span>The host asks each arrival whether they know anyone there, and notes it afterwards. No form at the table. The door check-in gives who came.</span></li>
+<li class="type-body"><span class="type-caption k">When</span><span>After every plan. Looked at together after a weekly plan’s fourth meeting, in the week of 15 February.</span></li>
+<li class="type-body"><span class="type-caption k">Why</span><span>About 50 hours together make a casual friend and 90 a friend. A term of weekly plans gives about 15 hours. A plan only starts it; the sign is that they keep meeting.</span></li>
+<li class="type-body"><span class="type-caption k">Wrong if</span><span>After the fourth meeting nobody counts (estimate). Then ask three who did not return why, and change the interest, the hour or the place, not the app.</span></li>
+</ul>
+</div>
+</section>
+
+<section id="weeks" class="row wide">
+<div class="side">
+<h2 class="type-display">Week by week</h2>
+<p class="type-caption lbl">The order</p>
+<p class="type-section ans">December settles your questions and the door. The clubs are asked at the fair. People meet from the week of 25 January.</p>
+</div>
+<div>
+<div class="tbl">
+<table class="type-body">
+<thead><tr><th class="type-caption">Week of</th><th class="type-caption">You</th><th class="type-caption">The plans</th><th class="type-caption">The app</th></tr></thead>
+<tbody>
+<tr><td>14 Dec</td><td data-l="You">Question 1, then the others one at a time</td><td data-l="The plans"></td><td data-l="The app">Preview of the door. Sign-up email and backup proven</td></tr>
+<tr><td>21 Dec</td><td data-l="You"></td><td data-l="The plans"></td><td data-l="The app">The next preview, once the first has your word. College closes on Tuesday 22nd</td></tr>
+<tr><td>4 Jan</td><td data-l="You"></td><td data-l="The plans"></td><td data-l="The app">What you approved is built and released on your OK. College reopens on Monday 4th</td></tr>
+<tr><td>11 Jan</td><td data-l="You">Your yes to each post’s words</td><td data-l="The plans"></td><td data-l="The app"></td></tr>
+<tr><td>18 Jan</td><td data-l="You">The fair, Tuesday 19th: three committees asked</td><td data-l="The plans">Listed as each club agrees. Posts go out</td><td data-l="The app"></td></tr>
+<tr><td>25 Jan</td><td data-l="You"></td><td data-l="The plans">First meetings, with a talk at each. One student per club starts posting</td><td data-l="The app"></td></tr>
+<tr><td>1 Feb</td><td data-l="You"></td><td data-l="The plans">The weekly plans meet again</td><td data-l="The app"></td></tr>
+<tr><td>8 Feb</td><td data-l="You"></td><td data-l="The plans">Third meeting of the weekly plans</td><td data-l="The app"></td></tr>
+<tr><td>15 Feb</td><td data-l="You">The measure, looked at together</td><td data-l="The plans">Fourth meeting of the weekly plans. A café may now be asked</td><td data-l="The app"></td></tr>
+<tr><td>22 Feb to 8 Mar</td><td data-l="You"></td><td data-l="The plans">Weekly. A fourth plan planted once ten people have picked an interest with no plan</td><td data-l="The app"></td></tr>
+<tr><td>15 Mar</td><td data-l="You"></td><td data-l="The plans">Each plan sets its first date of next term. Term ends on Friday 19th</td><td data-l="The app"></td></tr>
+</tbody>
+</table>
+</div>
+<p class="type-caption note">No app date holds before your word on its preview.</p>
+</div>
+</section>
+
+<section id="changes" class="row">
+<div class="side">
+<h2 class="type-display">What to change</h2>
+<p class="type-caption lbl">In order</p>
+<p class="type-section ans">Five app changes and four changes in how we launch.</p>
+</div>
+<div>
+<p class="type-caption grp">In the app</p>
+<p class="type-body">Changes 1 to 5 under <a href="#app">the app</a>. One preview a round, the door first. Each needs your word before any build, and goes to the phone and the website together.</p>
+<p class="type-caption grp">In how we launch</p>
+<ol class="num tight">
+<li class="type-body">A few planted plans hosted by clubs, in place of one plan seeded by your friends.</li>
+<li class="type-body">First plans after the fair, in place of 13 January.</li>
+<li class="type-body">People hear through the clubs, talks in the room, one student per club, free posts and plan links. Each is offered, never pressed.</li>
+<li class="type-body">One measure, taken by the host without a form.</li>
+</ol>
+</div>
+</section>
+
+<section id="open-questions" class="row">
+<div class="side">
+<h2 class="type-display">Open questions</h2>
+<p class="type-caption lbl">Asked in this order</p>
+<p class="type-section ans">Yours, one at a time. The first unblocks the fair.</p>
+</div>
+<div>
+<ol class="num">
+<li class="type-body">Who asks the clubs, and is at the first plans? You: the fair, then one plan a week for four weeks. Or someone you name. Or nobody in person: posts and links only.<span class="type-caption why">Advice: you at the fair, since a committee says yes to a person in front of it. At the sessions, you if the club admits staff; if not, a student you name.</span></li>
+<li class="type-body">Which three interests first? Clubs exist for board games (weekly), books (monthly), baking and walking (day hikes). On 9 December you were shown a run, board games and a language evening and did not pick.<span class="type-caption why">Advice: board games, books and walking, with board games first. Each is done together and has a club to host it, and board games is the one found to meet every week.</span></li>
+<li class="type-body">From a plan link, is the seat held at once on a first name, a birthday and an email, or only after the email link is tapped?<span class="type-caption why">Advice: held at once, and the email confirms it. Your order of 9 August, “EMAILS MUST BE CONFIRMED when signing up”, covers accounts.</span></li>
+<li class="type-body">Posters at Imperial: yes or no? You stopped them on 2 December and asked again on 9 December. They need the Union President’s leave, your yes to a design with the fish, and about £5 to £20 to print ten (estimate).<span class="type-caption why">Advice: yes to ten, once the plans are listed. It is your idea and the first spending, so it is your call.</span></li>
+<li class="type-body">Businesses: start talking to cafés and pubs now, free for two months, or once a plan has met at one three times?<span class="type-caption why">Advice: after three meetings. Until then a venue has no group to welcome.</span></li>
+</ol>
+<p class="type-caption note">Not asked now: what a venue pays. Your £19 a month after the 20th guest stands, and nothing is sold this term.</p>
+</div>
+</section>
+
+<section id="evidence" class="row">
+<div class="side">
+<h2 class="type-display">Evidence</h2>
+<p class="type-caption lbl">Only what carries a line above</p>
+<p class="type-section ans">The app’s own code, the Union’s own pages, and the studies the plan rests on.</p>
+</div>
+<div>
+<ul class="plain">
+<li class="type-body">From a plan link a stranger passes about 31 screens: the plan, a welcome, usage data, an account, the email check, 25 sign-up pages and the plan again. Nine answers are required. The database itself needs an account, a first name and a birthday of 18 or over.<span class="type-caption why">Source: the code of Release 17, read on 9 December; <a aria-disabled="true" title="Private reference omitted">Zefxi rethink</a>, 8 Dec</span></li>
+<li class="type-body">Repeat (“Does not repeat” unless chosen), interests on the first sign-up page, “Where to look” and “Getting in” for people with a seat, the door check-in and Go together are in Release 17. A plan link has opened the plan since 1 December.<span class="type-caption why">Source: the code of Release 17, read on 9 December</span></li>
+<li class="type-body">About 50 hours together turn an acquaintance into a casual friend, 90 into a friend, and more than 200 into a close friend.<span class="type-caption why">Source: <a href="https://news.ku.edu/2018/03/06/study-reveals-number-hours-it-takes-make-friend" rel="noopener noreferrer">Study reveals number of hours it takes to make a friend</a>, University of Kansas (Hall), 2018</span></li>
+<li class="type-body">Of those who say yes, between 40 to 50% and 70 to 85% turn up, by Meetup’s own account. Small free events lost a median 37% of sign-ups in one vendor’s data.<span class="type-caption why">Sources: <a href="https://www.meetup.com/blog/how-to-get-people-to-show-up-to-your-events/" rel="noopener noreferrer">How to get people to show up to your events</a>, Meetup, undated; <a href="https://pheedloop.com/blog/event-data-lab-report-5" rel="noopener noreferrer">Event data lab report 5</a>, PheedLoop, 2026</span></li>
+<li class="type-body">The Union publishes a membership target for each club for 2025–26: Fellwanderers (walking) 260, Book Club 170, Baking 110, Tabletop Gaming 70. These are targets, not counts.<span class="type-caption why">Source: <a href="https://eactivities.union.ic.ac.uk/upfiles/committeemeetingpaper/7672" rel="noopener noreferrer">Union Council paper 7672</a>, Imperial College Union</span></li>
+<li class="type-body">A club that emails its members for a company does so under a sponsorship agreement, in cash or in kind, signed by Union staff.<span class="type-caption why">Source: <a href="https://eactivities.union.ic.ac.uk/training/finance/sponsorship" rel="noopener noreferrer">Sponsorship</a>, Imperial College Union</span></li>
+<li class="type-body">The Welcome Back Fair is on 19 January 2027. Spring term runs 2 January to 19 March, and the College is closed from the end of 22 December until 4 January.<span class="type-caption why">Sources: <a href="https://www-n.imperialcollegeunion.org/whats-on/events/welcome-back-fair-2027" rel="noopener noreferrer">Welcome Back Fair</a>, Imperial College Union, 2026; <a href="https://www.imperial.ac.uk/admin-services/registry/term-dates/" rel="noopener noreferrer">Term dates</a> and <a href="https://www.imperial.ac.uk/human-resources/about-us/people-function-notices-/guidance-for-christmas-closure-2026/" rel="noopener noreferrer">Christmas closure 2026</a>, Imperial College London</span></li>
+<li class="type-body">What filled campuses was groups that already met. Facebook reached 1,000 at Dartmouth three hours after one Student Assembly email. parkrun’s founder gave leaflets to his own two running clubs, and 13 came.<span class="type-caption why">Sources: <a href="https://www.thedartmouth.com/article/2004/03/students-flock-to-web-based-facebook" rel="noopener noreferrer">Students flock to web-based facebook</a>, The Dartmouth, 2004; <a href="https://www.fph.org.uk/blog/the-story-behind-parkrun/" rel="noopener noreferrer">The story behind parkrun</a>, Faculty of Public Health, undated</span></li>
+<li class="type-body">Tinder’s founders found that friends invited by hand were “just not sticking”. What worked was a party where the download was the way in, then talks at sorority chapters where members installed it in the room. By the end of that tour it had almost 15,000 users.<span class="type-caption why">Sources: <a href="https://techcrunch.com/2021/12/08/andrew-chen-of-a16z-on-how-startups-get-past-a-cold-start-to-survive-and-thrive" rel="noopener noreferrer">Andrew Chen on the cold start</a>, TechCrunch, 2021; <a href="https://www.entrepreneur.com/article/253165" rel="noopener noreferrer">Tinder and the sororities</a>, Entrepreneur, 2015</span></li>
+<li class="type-body">Saturn’s founders spent a month with one student ambassador at a school. More than half the school joined within three hours of launch, and it spread through posts in school groups and group chats.<span class="type-caption why">Source: <a href="https://www.lennysnewsletter.com/p/lessons-on-building-a-viral-consumer-app-the-story-of-saturn" rel="noopener noreferrer">The story of Saturn</a>, Lenny’s Newsletter (by the founders), 2023</span></li>
+<li class="type-body">Nextdoor opened a neighbourhood only once 10 members were committed. parkrun opened a second event only when the first had passed 300.<span class="type-caption why">Sources: <a href="https://www.lennysnewsletter.com/p/how-the-biggest-consumer-apps-got" rel="noopener noreferrer">How the biggest consumer apps got their first 1,000 users</a>, Lenny’s Newsletter, 2020; <a href="https://www.fph.org.uk/blog/the-story-behind-parkrun/" rel="noopener noreferrer">The story behind parkrun</a>, Faculty of Public Health, undated</span></li>
+<li class="type-body">With few members, a choice of dates divides them and one fixed slot gathers them. Timeleft, with weekly dinners, cut back from a peak of 325 cities to about 220 because many small ones lacked people.<span class="type-caption why">Sources: <a aria-disabled="true" title="Private reference omitted">Research round 1</a>, 9 Dec; <a href="https://timfrin.substack.com/p/inside-timelefts-journey-to-connecting" rel="noopener noreferrer">Inside Timeleft’s journey</a>, 2025</span></li>
+<li class="type-body">Charging organisers cost Meetup 95% of its activity. Thursday, a London dating app, said in January 2025 that it would close its app over “rapidly declining consumer interest” and move to ticketed events.<span class="type-caption why">Sources: <a href="https://signalvnoise.com/posts/2751-scott-heiferman-looks-back-at-meetups-bet-the-company-moment-" rel="noopener noreferrer">Scott Heiferman looks back</a>, Signal v. Noise, 2011; <a href="https://www.globaldatinginsights.com/featured/thursday-shutters-dating-app-to-shift-focus-on-real-world-events/" rel="noopener noreferrer">Thursday shutters its app</a>, Global Dating Insights, 2025</span></li>
+<li class="type-body">Meetup shares each date of a repeating event with its members again 6 days and 1 day before. Meetup and Luma list events before any sign-up.<span class="type-caption why">Sources: <a href="https://help.meetup.com/hc/en-us/articles/39795590048781-Creating-a-repeating-event" rel="noopener noreferrer">Creating a repeating event</a>, Meetup Help, undated (read in round 2; a search summary on 9 Dec); <a href="https://www.meetup.com/find/" rel="noopener noreferrer">meetup.com/find</a> and <a href="https://luma.com/london" rel="noopener noreferrer">luma.com/london</a>, opened 9 Dec</span></li>
+<li class="type-body">The three clubs’ pages each say “Only available to members of Imperial College Union”. Tabletop Gaming meets at 6pm, with board games on Mondays, for a £5 membership. Book Club meets monthly, £5. Fellwanderers run day hikes and weekend trips, £15.<span class="type-caption why">Sources: <a href="https://www.imperialcollegeunion.org/activities/a-to-z/tabletop-gaming" rel="noopener noreferrer">Tabletop Gaming</a>, <a href="https://www.imperialcollegeunion.org/activities/a-to-z/book" rel="noopener noreferrer">Book Club</a> and <a href="https://www.imperialcollegeunion.org/activities/a-to-z/fellwanderers" rel="noopener noreferrer">Fellwanderers</a>, Imperial College Union, opened 9 Dec</span></li>
+<li class="type-body">Asked face to face to fill in a brief survey, strangers agreed about 8 times in 10; asked by email, 0.3 times in 10. It was a small favour, not a deal.<span class="type-caption why">Source: <a href="https://news.westernu.ca/2017/05/study-put-face-request/" rel="noopener noreferrer">Study says forget email, put a face on that plea</a>, Western University, 2017</span></li>
+<li class="type-body">An outside organisation may put up posters only with the Union President’s permission, showing the event’s time, date and place. On a campus of 25,000, posters at 10 sites for two weeks drew 37 people.<span class="type-caption why">Sources: <a href="https://eactivities.union.ic.ac.uk/upfiles/committeemeetingpaper/5894" rel="noopener noreferrer">Publicity Policy</a>, Imperial College Union, undated; <a href="https://arxiv.org/pdf/2407.16230" rel="noopener noreferrer">Hooked: a real-world study on QR code phishing</a>, arXiv, 2024</span></li>
+<li class="type-body">Bumble For Friends tells members: “If there aren’t any Groups in your area yet, you can always create your own”. Luma: “Guests don’t need a Luma account or a sign-in to register”, and a name and an email are required.<span class="type-caption why">Sources: <a href="https://support.bumblebff.com/hc/en-us/articles/30291683710109-Discovering-and-joining-Groups" rel="noopener noreferrer">Discovering and joining Groups</a>, Bumble BFF Support, 2026 (read in round 2); <a href="https://help.luma.com/p/event-registration-process" rel="noopener noreferrer">Event registration process</a>, Luma Help, opened 9 Dec</span></li>
+</ul>
+</div>
+</section>
+
+<section id="not-found" class="row">
+<div class="side">
+<h2 class="type-display">Not found</h2>
+<p class="type-caption lbl">What the plan cannot yet stand on</p>
+</div>
+<div>
+<ul class="plain">
+<li class="type-body">Whether an Imperial club will list a session on an outside app, let a newcomer come once before joining, or share an outside link without a sponsorship agreement. The Union lists “Give it a Go” sessions for the autumn only.</li>
+<li class="type-body">Whether staff may come to a club’s session or to the fair. The fair’s page does not say who may attend.</li>
+<li class="type-body">Any evidence that listing a club’s session brings it people it did not already have.</li>
+<li class="type-body">How many members each club has. Only the targets were found.</li>
+<li class="type-body">January exam dates from Imperial’s own page, which would not open. A search summary of it gives 4 to 15 January 2027.</li>
+<li class="type-body">A trustworthy ranking of London’s interests.</li>
+<li class="type-body">Any result for Instagram or LinkedIn posts at a launch of this size.</li>
+<li class="type-body">Any test of a “join an existing one first” prompt, and real screens for “nothing nearby yet”.</li>
+<li class="type-body">A source for “seeing who you know is going” raising time in the app from 2 minutes to 10. The article an earlier page cited for Pie does not say it, so the idea is left out.</li>
+<li class="type-body">Nobody has used Zefxi. The live site was not opened in this review, and Bumble’s help pages would not reopen.</li>
+</ul>
+</div>
+</section>
+
+<section id="fixed" class="row">
+<div class="side">
+<h2 class="type-display">Conflicts fixed</h2>
+<p class="type-caption lbl">Version 9, checked by four experts and three checkers</p>
+<p class="type-section ans">33 found. 28 fixed. 5 left for you, marked with their question.</p>
+</div>
+<div>
+<p class="type-caption grp">Inside the page</p>
+<ol class="num tight">
+<li class="type-body">“For 6 seats take 8 or 9 joiners”, since “about a third do not come”, against “Fewer than half … turn up”. Settled: 12 seats for six at the table; the app does not overbook.<span class="type-caption why">Source: Meetup and PheedLoop, under Evidence; the code</span></li>
+<li class="type-body">Built “21 December to 10 January” against “28 Dec: Build”, with people timed through sign-up before either. Settled: no app date before your word.<span class="type-caption why">Source: [private decision], he starts every release</span></li>
+<li class="type-body">Three dates broke their own rules: a venue from 15 February, after three meetings that fell on 27 January; the measure on 1 March, after a fourth plan on 3 February; links from 22 February and from 13 January. Settled: one calendar.<span class="type-caption why">Source: the page’s own week table</span></li>
+<li class="type-body">One interest first, with “a second when the first has filled twice”, against three clubs’ sessions as plans from 25 January, and against the measure: a full room of friends connects nobody. Settled: three planted plans; the next opens at ten people who picked its interest.<span class="type-caption why">Source: the page’s own campus front and measure</span></li>
+<li class="type-body">The page said spending, prices and the 65 seconds promise were dropped, yet kept the poster cost, the £19 question and four evidence sections on them. Settled: all cut. Your £19 stands and is not asked now.<span class="type-caption why">Source: <a aria-disabled="true" title="Private reference omitted">your words of 23 Nov</a>; [private decision]</span></li>
+<li class="type-body">The measure said “met someone new”, but counted any two who “had not been at a plan together before”, old friends included. Settled: it counts people who did not know each other.<span class="type-caption why">Source: the psychologist</span></li>
+</ol>
+<p class="type-caption grp">Against your words</p>
+<ol class="num tight" style="--from:6">
+<li class="type-body">“One interest and one plan first” and “Round 2 wins” against “We should not make one plan”. Settled: a few planted plans, and anyone can start one.<span class="type-caption why">Source: <a aria-disabled="true" title="Private reference omitted">your words of 9 Dec</a></span></li>
+<li class="type-body">“The 30 people you can ask” against your refusal to text friends and of four drafted messages; 30 was never your number. Settled: nothing rests on your friends.<span class="type-caption why">Source: your words of <a aria-disabled="true" title="Private reference omitted">26 Nov</a> and <a aria-disabled="true" title="Private reference omitted">2 Dec</a></span></li>
+<li class="type-body">“A named person is at the plan every time”, with you first on the list, against “when did i talk about host?”. Yours: question 1. Until you answer, the club’s organiser hosts.<span class="type-caption why">Source: your words of <a aria-disabled="true" title="Private reference omitted">26 Nov</a> and <a aria-disabled="true" title="Private reference omitted">8 Dec</a></span></li>
+<li class="type-body">Instagram and LinkedIn, your choice, were missing. Settled: back, as free posts you approve.<span class="type-caption why">Source: your words of <a aria-disabled="true" title="Private reference omitted">2 Dec</a> and <a aria-disabled="true" title="Private reference omitted">7 Dec</a></span></li>
+<li class="type-body">Posters as a settled step with a cost, against your order of 2 December to stop them, no spending before a crowd, and your question of 9 December. Yours: question 4.<span class="type-caption why">Source: your words of <a aria-disabled="true" title="Private reference omitted">2 Dec</a> and <a aria-disabled="true" title="Private reference omitted">9 Dec</a>; [private decision]</span></li>
+<li class="type-body">Tournaments, volunteering, polls, groups, Premium and Refer friends “hidden until an interest has plans”, against your “Free for everyone” and “Keep it”, and your order that tournaments and volunteering have their own place. Settled: nothing is hidden.<span class="type-caption why">Source: <a aria-disabled="true" title="Private reference omitted">your words of 25 Nov</a>; [private decision]</span></li>
+<li class="type-body">Each person shown with “the plan they are going to”, against “No plans in people”. Settled: cut. Who is going shows on the plan, to its members.<span class="type-caption why">Source: [private decision]</span></li>
+<li class="type-body">“The first screen is the plans on your interests” against “Could we leave friends at the beginning?”. Settled: People stays the first screen.<span class="type-caption why">Source: <a aria-disabled="true" title="Private reference omitted">your words of 9 Dec</a>; the app as built</span></li>
+<li class="type-body">“Time 10 people through sign-up” against “not testers now”. Settled: cut.<span class="type-caption why">Source: [private decision]</span></li>
+<li class="type-body">Venues only from mid-February, as if settled, against your wish of 8 December to start talking with businesses, and your yes to a free café table. Yours: question 5. The yes of 23 November is kept.<span class="type-caption why">Source: your words of <a aria-disabled="true" title="Private reference omitted">23 Nov</a> and <a aria-disabled="true" title="Private reference omitted">8 Dec</a></span></li>
+<li class="type-body">“The rest is optional” read as fewer questions, against your order of 7 December not to reduce the questions without a reason. Settled: no question is removed; they become optional.<span class="type-caption why">Source: your words of <a aria-disabled="true" title="Private reference omitted">7 Dec</a> and <a aria-disabled="true" title="Private reference omitted">9 Dec</a></span></li>
+</ol>
+<p class="type-caption grp">Against the goal</p>
+<ol class="num tight" style="--from:17">
+<li class="type-body">The interest “with the most people”, from member numbers, counts people who already meet. The page also carried two candidate lists, and one candidate was a network, not an interest. Yours: question 2.<span class="type-caption why">Source: the launcher; the page’s own lists</span></li>
+<li class="type-body">A bar at 1pm on a Wednesday, fixed before the interest, beside the club being asked for help. Settled: the plan is the interest done together, at the club’s own session.<span class="type-caption why">Source: the launcher and the psychologist</span></li>
+<li class="type-body">“Each brings one” and “people join on their phones in the room” are proven for filling a room, but were written as asks, which press the people a calm plan is for. Settled: both stay, offered and never required.<span class="type-caption why">Source: Tinder and Saturn, under Evidence; the psychologist; the product’s first rule, calm and low-pressure</span></li>
+</ol>
+<p class="type-caption grp">Against the app as built</p>
+<ol class="num tight" style="--from:20">
+<li class="type-body">Repeat as a switch, interests first, and the place with how to find the group were proposed as changes. Settled: all three are built.<span class="type-caption why">Source: the code of Release 17</span></li>
+<li class="type-body">“By hand first: Go together”. Settled: it is built and live.<span class="type-caption why">Source: the code of Release 17</span></li>
+<li class="type-body">“A seat for a name and an email”, with no birthday or account, as if it followed a leading app. The app ties a seat to an account of 18 or over, and the pattern is Luma’s alone. Yours: question 3.<span class="type-caption why">Source: the code; [private decision]; rule 5</span></li>
+<li class="type-body">“It goes ahead at 4”, by hand. Settled: cut. A club’s session happens anyway, and the app already offers a host’s minimum.<span class="type-caption why">Source: the code of Release 17</span></li>
+<li class="type-body">The plan link “live on the website since 7 December”. Settled: since 1 December.<span class="type-caption why">Source: the code and the board</span></li>
+</ol>
+<p class="type-caption grp">Against the rules</p>
+<ol class="num tight" style="--from:25">
+<li class="type-body">“Previews of the seven steps” in one week, against one feature a round after real screens are read. Settled: one preview a round, the door first.<span class="type-caption why">Source: the mockup rules</span></li>
+<li class="type-body">People asked from 4 January while the sign-up email is unproven and the backup missed three nights. Settled: both come first.<span class="type-caption why">Source: rule 7; the board</span></li>
+<li class="type-body">A new plan that “joins the list with its first joiners”, against the path’s second step, with no members yet. Settled: not now. Every plan is listed at once until there are about twenty a week.<span class="type-caption why">Source: the designer; Zefxi business plan, 8 Dec</span></li>
+</ol>
+<p class="type-caption grp">Against the evidence</p>
+<ol class="num tight" style="--from:28">
+<li class="type-body">“About 50 hours together make a friend”, with no source. Settled: 50 hours make a casual friend, 90 a friend.<span class="type-caption why">Source: Hall, under Evidence</span></li>
+<li class="type-body">The clubs’ numbers “not found; ask the Union”. Settled: the Union publishes each club’s target, so the ask is cut.<span class="type-caption why">Source: Union Council paper 7672</span></li>
+<li class="type-body">A club that “can email its members for you” at a cost of “Nothing”, beside “Ask in person, not by message or email”. Settled: cut. It is a paid sponsorship.<span class="type-caption why">Source: the Union’s Sponsorship page; [private decision]</span></li>
+<li class="type-body">Three claims whose sources say something else: “fewer than 1 member in 100 starts something unasked”, “every case found began with one”, and “Give it a Go” sessions in January. Settled: cut. Timeleft’s cities, given as 320 and as 325 on two pages, now follow the source.<span class="type-caption why">Source: the evidence check</span></li>
+<li class="type-body">A first plan on 13 January, before any club is asked and before a stranger could hear of it. Settled: the week of 25 January.<span class="type-caption why">Source: the launcher and the psychologist</span></li>
+</ol>
+</div>
+</section>
+
+</main>
+<script>
+{
+  const links = [...document.querySelectorAll('nav a')];
+  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      for (const a of links) a.removeAttribute('aria-current');
+      byId.get(e.target.id)?.setAttribute('aria-current', 'true');
+    }
+  }, { rootMargin: '-25% 0px -65% 0px' });
+  for (const s of document.querySelectorAll('section[id]')) spy.observe(s);
+}
+</script>
+
+</body></html>
