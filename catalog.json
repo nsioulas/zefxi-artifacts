@@ -6,6 +6,33 @@
   "representation": "Reviewed web artifacts and optional static PDF captures. PDF comparison controls and animations are not interactive.",
   "items": [
     {
+      "slug": "zefxi-channels",
+      "title": "Zefxi channels",
+      "updatedAt": "2026-12-11T16:03:17Z",
+      "date": "2026-12-11",
+      "views": [
+        {
+          "label": "Phone",
+          "pdf": "gallery/zefxi-channels/phone.pdf",
+          "viewer": "view/zefxi-channels-phone.html",
+          "sha256": "6b546454e28fcf9d0a8276d84c9993644eb121e597055c1e2c679010427b1d2c",
+          "bytes": 726487
+        },
+        {
+          "label": "Laptop",
+          "pdf": "gallery/zefxi-channels/laptop.pdf",
+          "viewer": "view/zefxi-channels-laptop.html",
+          "sha256": "7f5efabfe3fd81cdc0087118889915d34d36670bfc5b0c7d293a206e814c3aa4",
+          "bytes": 778736
+        }
+      ],
+      "poster": {
+        "path": "gallery/zefxi-channels/poster.jpg",
+        "sha256": "dc5210c581f1b059acd0cc3907c725e49c0f6bd4ebc8445e3e7d8a4acfa9c645",
+        "bytes": 88828
+      }
+    },
+    {
       "slug": "zefxi-one-plan-b397f578",
       "title": "Zefxi, one plan",
       "updatedAt": "2026-12-09T14:27:04Z",
