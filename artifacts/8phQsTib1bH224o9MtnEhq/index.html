@@ -1,0 +1,137 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Zefxi channels</title>
+
+
+<style>
+@font-face { font-family: 'ZefxiBrand'; src: url(assets/font-5fcf12a9b5b175ca.ttf) format('truetype'); font-weight: 300; font-style: normal; }
+@font-face { font-family: 'ZefxiUi'; src: url(assets/font-6383bd9f81e56d61.ttf) format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'ZefxiUi'; src: url(assets/font-d846bf4ff042a2d9.ttf) format('truetype'); font-weight: 300; font-style: normal; }
+@font-face { font-family: 'ZefxiQuestion'; src: url(assets/font-7b99138ffa3baab8.ttf) format('truetype'); font-weight: 400; font-style: normal; }
+* { font-optical-sizing: none; font-synthesis: none; }
+h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, figure, figcaption, blockquote, small, button, input, select, textarea, label, th, td, caption { font: inherit; margin: 0; }
+body { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 21px; font-weight: 400; letter-spacing: 0px; }
+.type-display { font-family: ZefxiBrand, serif; font-size: 26px; line-height: 30px; font-weight: 300; letter-spacing: 0px; }
+.type-section { font-family: ZefxiBrand, serif; font-size: 17px; line-height: 22px; font-weight: 300; letter-spacing: 0px; }
+.type-read { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0px; }
+.type-body { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 21px; font-weight: 400; letter-spacing: 0px; }
+.type-label { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 19px; font-weight: 400; letter-spacing: 0px; }
+.type-caption { font-family: ZefxiUi, sans-serif; font-size: 12px; line-height: 16px; font-weight: 300; letter-spacing: 0px; }
+.type-fine { font-family: ZefxiUi, sans-serif; font-size: 11px; line-height: 15px; font-weight: 300; letter-spacing: 0px; }
+.type-question { font-family: ZefxiQuestion, serif; font-size: 26px; line-height: 32px; font-weight: 400; letter-spacing: 0px; }
+</style>
+<style>
+
+:root { --paper: #faf9f5; --card: #ffffff; --ink: #141413; --soft: #4a4945; --faint: #706f69; --line: #e4e2da; --slot: #e9e7e0; --accent: #a55f40; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --paper: #2b2a27; --card: #35342f; --ink: #f5f4ef; --soft: #c2c0b6; --faint: #a8a69d; --line: #4a4843; --slot: #43413c; --accent: #e08a6b; color-scheme: dark; } }
+:root[data-theme='dark'] { --paper: #2b2a27; --card: #35342f; --ink: #f5f4ef; --soft: #c2c0b6; --faint: #a8a69d; --line: #4a4843; --slot: #43413c; --accent: #e08a6b; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { background: var(--paper); color: var(--ink); margin: 0; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); overflow-x: clip; }
+main { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; }
+a { color: var(--accent); }
+.soft { color: var(--soft); }
+.faint { color: var(--faint); }
+.round { display: flex; flex-direction: column; gap: 12px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.phone { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.shot { display: block; width: 100%; height: auto; }
+.post { display: flex; flex-direction: column; }
+.post p { margin: 0; }
+.pad { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.bar { min-height: 44px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.bar.end { border-bottom: 0; }
+.who { display: flex; align-items: center; gap: 10px; }
+.grow { flex: 1; }
+.indent { padding-left: 50px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--slot); color: var(--soft); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.avatar.sm { width: 28px; height: 28px; }
+.avatar.sq { border-radius: 6px; }
+.tile { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 8px; color: var(--soft); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.text { display: flex; flex-direction: column; gap: 12px; }
+.text.tight { gap: 6px; }
+.facts { display: flex; flex-direction: column; gap: 4px; }
+.box { border: 1px solid var(--line); border-radius: 4px; padding: 6px 12px; flex: none; }
+.pill { background: var(--slot); color: var(--soft); border-radius: 999px; padding: 6px 12px; }
+.rule { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.actions { min-height: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; text-align: center; border-top: 1px solid var(--line); margin: 0 16px; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.cta { background: var(--ink); color: var(--paper); border-radius: 6px; padding: 10px 14px; text-align: center; }
+.slot { background: var(--slot); color: var(--faint); border-radius: 10px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
+.slot.wide { aspect-ratio: 2 / 1; border-radius: 0; }
+.slot.square { aspect-ratio: 1 / 1; }
+figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
+.ask { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+@media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <p class="type-caption faint">Zefxi channels · round 1</p>
+    <h1 class="type-display">Three posts, each copied from one that worked.</h1>
+    <p class="type-body soft">All name one plan: London Social Runners’ Saturday run and brunch, 10:00, Kensington Gardens, if they say yes.</p>
+    <p class="type-caption faint">First, the group is asked in person. Posts with a link wait for Release 19 and [private reference].</p>
+  </header>
+  
+  <section class="round">
+    <h2 class="type-section">LinkedIn</h2>
+    <div class="pair">
+      <figure><div class="phone"><img class="shot" src="assets/image-01.png" alt="A LinkedIn post: The Founders Running Club has arrived in Barcelona"></div><figcaption class="type-caption"><a href="https://www.linkedin.com/posts/sergigomezpalleja_the-founders-running-club-has-arrived-in-activity-7161005379798065153-Jcvi" rel="noopener noreferrer">Real: Founders Running Club, 36 reactions</a></figcaption></figure>
+      <figure><div class="phone ours"><div class="post">
+          <div class="pad">
+            <div class="who"><span class="avatar type-caption">M</span><div><p class="type-label">Member</p><p class="type-caption faint">now</p></div></div>
+            <div class="text"><p class="type-body">A Saturday run in Kensington Gardens, then brunch, every week.</p><p class="type-body">Shared interests become plans. I’m building Zefxi for that, and London Social Runners have put their Saturday run on it.</p><p class="type-body">Join us this Saturday at 10:00, just inside the Kings Arms Gate, Kensington Gardens: one lap of Hyde Park at your own pace, then brunch on Kensington High Street. All levels, on your own or with a friend. See you there!</p><p class="type-body">Link in the first comment.</p></div>
+          </div>
+          <div class="actions type-caption soft"><span>Like</span><span>Comment</span><span>Share</span></div>
+        </div></div><figcaption class="type-caption">Ours</figcaption></figure>
+    </div>
+    <p class="type-body">Your colleagues hear of a real run, from you, in the shape of a post that worked.</p>
+    <p class="type-caption faint">Barcelona becomes Kensington Gardens · its founding story becomes your line · no reactions yet</p>
+  </section>
+  <section class="round">
+    <h2 class="type-section">Eventbrite</h2>
+    <div class="pair">
+      <figure><div class="phone"><img class="shot" src="assets/image-02.png" alt="An Eventbrite listing: London Language Exchange, Clapham, every Monday, free"></div><figcaption class="type-caption"><a href="https://www.eventbrite.co.uk/e/london-language-exchange-clapham-every-monday-tickets-1130321815979" rel="noopener noreferrer">Real: London Language Exchange, over 40 a week</a></figcaption></figure>
+      <figure><div class="phone ours"><div class="post">
+          <div class="bar type-caption faint">Eventbrite</div>
+          <div class="slot wide type-caption">Photo of the run, once it has met</div>
+          <div class="pad">
+            <p class="type-read">Kensington Gardens Social Run - Every Saturday!</p>
+            <div class="who"><span class="avatar sm type-fine">L</span><p class="type-caption grow">by London Social Runners</p><span class="box type-caption">Follow</span></div>
+            <div class="facts"><p class="type-caption">Kings Arms Gate, Kensington Gardens · London, England</p><p class="type-caption">Every Saturday</p></div>
+            <p class="type-read">Overview</p>
+            <div class="text tight"><p class="type-caption">Join us every Saturday morning for one relaxed lap of Hyde Park, then brunch together on Kensington High Street.</p><p class="type-caption">Who is this for?</p><p class="type-caption">All levels. Everyone runs at their own pace and we regroup at the end. Come on your own or with a friend.</p><p class="type-caption">How does it work?</p><p class="type-caption">1. Arrive by 10:00 just inside the Kings Arms Gate, at the south-west corner of Kensington Gardens. We leave promptly.</p><p class="type-caption">2. Find the host at the gate. They will introduce you.</p><p class="type-caption">3. Run one lap, 6.5 km, in 30 to 50 minutes.</p><p class="type-caption">4. Walk together to Whole Foods Market, Kensington High Street, for coffee and brunch. Each pays their own.</p><p class="type-caption">Free. Hosted by London Social Runners.</p><p class="type-caption">Join: (the plan’s link)</p></div>
+          </div>
+          <div class="foot"><div><p class="type-label">Free</p><p class="type-caption faint">Every Saturday</p></div><span class="cta type-caption">Check availability</span></div>
+        </div></div><figcaption class="type-caption">Ours</figcaption></figure>
+    </div>
+    <p class="type-body">Londoners looking for something free this week find a page that repeats every Saturday.</p>
+    <p class="type-caption faint">Language exchange becomes the run · £1 becomes free · the lanyard becomes the host at the gate</p>
+  </section>
+  <section class="round">
+    <h2 class="type-section">Luma</h2>
+    <div class="pair">
+      <figure><div class="phone"><img class="shot" src="assets/image-03.png" alt="A Luma page: The Hyde Park 5k + Cafe Social, Saturday 10:00, How will you spot us?"></div><figcaption class="type-caption"><a href="https://luma.com/pz22o3j5" rel="noopener noreferrer">Real: The Hyde Park 5k + Cafe Social</a></figcaption></figure>
+      <figure><div class="phone ours"><div class="post">
+          <div class="bar end type-caption faint"><span>Discover Events</span><span class="pill">Sign In</span></div>
+          <div class="pad">
+            <div class="slot square type-caption">Photo of the run, once it has met</div>
+            <p class="type-read">Kensington Gardens Run + Brunch</p>
+            <div class="who"><span class="avatar sm sq type-fine">LSR</span><p class="type-caption soft">London Social Runners</p></div>
+            <div class="who"><span class="tile type-fine">SAT</span><div><p class="type-label">Every Saturday</p><p class="type-caption soft">From 10:00 GMT</p></div></div>
+            <div class="who indent"><div><p class="type-label">Kings Arms Gate</p><p class="type-caption soft">Kensington Gardens, London</p></div></div>
+            <p class="type-caption soft rule">About Event</p>
+            <div class="text tight"><p class="type-caption">Weekly social run.</p><p class="type-caption">How will you spot us?</p><p class="type-caption">Look for the runners gathered just inside the Kings Arms Gate. The host will say hello.</p><p class="type-caption">This isn’t a race; it’s a social run. No need to be fast.</p><p class="type-caption">10:00: Meet just inside the Kings Arms Gate, Kensington Gardens.</p><p class="type-caption">10:00 to 10:50: One lap of Hyde Park, 6.5 km, at your own pace.</p><p class="type-caption">10:50 onwards: Walk together to Whole Foods Market, Kensington High Street, for brunch.</p><p class="type-caption">Join: (the plan’s link)</p></div>
+          </div>
+        </div></div><figcaption class="type-caption">Ours</figcaption></figure>
+    </div>
+    <p class="type-body">A second free page with reminders built in; this format drew 53 where a group was behind it.</p>
+    <p class="type-caption faint">“IS IT NEW YEAR NEW YOU?”, emoji and pace groups cut · the Register box becomes the plan’s link</p>
+  </section>
+  <section class="ask">
+    <p class="type-caption faint">Next rounds, each after your word: WhatsApp and Reddit; Instagram and TikTok after the first run; Time Out, Felix and Staff Briefing after two runs.</p>
+    <p class="type-read">These three posts, as drawn: yes, or which to change?</p>
+  </section>
+</main>
+
+</body></html>
