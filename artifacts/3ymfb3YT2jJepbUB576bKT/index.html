@@ -1,0 +1,217 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Zefxi cleanup</title>
+
+
+<style>
+@font-face { font-family: 'ZefxiBrand'; src: url(assets/font-5fcf12a9b5b175ca.ttf) format('truetype'); font-weight: 300; font-style: normal; }
+@font-face { font-family: 'ZefxiUi'; src: url(assets/font-6383bd9f81e56d61.ttf) format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'ZefxiUi'; src: url(assets/font-d846bf4ff042a2d9.ttf) format('truetype'); font-weight: 300; font-style: normal; }
+* { font-optical-sizing: none; font-synthesis: none; }
+h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, figure, figcaption, blockquote, small, button, input, select, textarea, label, th, td, caption { font: inherit; margin: 0; }
+body { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 21px; font-weight: 400; letter-spacing: 0px; }
+.type-display { font-family: ZefxiBrand, serif; font-size: 26px; line-height: 30px; font-weight: 300; letter-spacing: 0px; }
+.type-section { font-family: ZefxiBrand, serif; font-size: 19px; line-height: 24px; font-weight: 300; letter-spacing: 0px; }
+.type-read { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0px; }
+.type-body { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 21px; font-weight: 400; letter-spacing: 0px; }
+.type-label { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 19px; font-weight: 400; letter-spacing: 0px; }
+.type-caption { font-family: ZefxiUi, sans-serif; font-size: 12px; line-height: 16px; font-weight: 300; letter-spacing: 0px; }
+.type-fine { font-family: ZefxiUi, sans-serif; font-size: 11px; line-height: 15px; font-weight: 300; letter-spacing: 0px; }
+</style>
+<style>
+  
+  :root {
+    --paper: #faf9f5;
+    --card: #ffffff;
+    --ink: #141413;
+    --soft: #4a4945;
+    --faint: #706f69;
+    --line: #e4e2da;
+    --accent: #a55f40;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --paper: #2b2a27;
+      --card: #35342f;
+      --ink: #f5f4ef;
+      --soft: #c2c0b6;
+      --faint: #a8a69d;
+      --line: #4a4843;
+      --accent: #e08a6b;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme='dark'] {
+    --paper: #2b2a27;
+    --card: #35342f;
+    --ink: #f5f4ef;
+    --soft: #c2c0b6;
+    --faint: #a8a69d;
+    --line: #4a4843;
+    --accent: #e08a6b;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    padding-block: 20px 28px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+  .flow > section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+    break-inside: avoid;
+  }
+  .flow > section:last-child {
+    margin-bottom: 0;
+  }
+  @media (min-width: 960px) {
+    main {
+      max-width: 1120px;
+    }
+    .flow {
+      columns: 2;
+      column-gap: 56px;
+    }
+    .rows .who {
+      max-width: 260px;
+    }
+  }
+  .sub {
+    color: var(--faint);
+  }
+  .rows {
+    list-style: none;
+    padding: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .rows li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    align-items: baseline;
+    gap: 2px 14px;
+    padding: 8px 14px;
+  }
+  .rows li + li {
+    border-top: 1px solid var(--line);
+  }
+  .rows .who {
+    color: var(--faint);
+    text-align: right;
+    max-width: 150px;
+  }
+  .rows .note {
+    grid-column: 1 / -1;
+    color: var(--faint);
+  }
+  .steps {
+    counter-reset: n;
+  }
+  .steps li {
+    grid-template-columns: 16px minmax(0, 1fr) minmax(0, auto);
+  }
+  .steps li::before {
+    counter-increment: n;
+    content: counter(n);
+    color: var(--accent);
+  }
+  .steps .note {
+    grid-column: 2 / -1;
+  }
+  .ask {
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .foot {
+    margin-top: 14px;
+  }
+  .ask ol {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+</style>
+<main>
+  <header>
+    <h1 class="type-display">Zefxi cleanup</h1>
+    <p class="type-caption sub">9 December. Nothing closes until you say yes.</p>
+  </header>
+  <div class="flow">
+    <section>
+      <h2 class="type-section">The goal</h2>
+      <p class="type-label">People in London meet over shared interests, go to a plan, and come back the next week.</p>
+      <p class="type-caption sub">Today there are no members and no plan to join. Release 17 is live.</p>
+    </section>
+    <section>
+      <h2 class="type-section">Finish now</h2>
+      <ol class="rows steps type-label">
+        <li><span>Release 18</span><span class="who type-caption">release lead</span><span class="note type-caption">25 finished changes, tested. The privacy fixes are in it. It waits, by your order of 8 Dec.</span></li>
+        <li><span>The sign-up: fish and questions</span><span class="who type-caption">designer, builder</span><span class="note type-caption">Drawn until you say yes. Built once.</span></li>
+        <li><span>One plan for what the app changes</span><span class="who type-caption">project coordinator</span><span class="note type-caption">Your research and the first plan, as one page.</span></li>
+        <li><span>A walk on a real phone</span><span class="who type-caption">release lead, you</span><span class="note type-caption">The test phone in the cloud cannot run the build.</span></li>
+        <li><span>The first real plans in London</span><span class="who type-caption">you, project coordinator</span><span class="note type-caption">Who hosts, which day, where. Then the invites.</span></li>
+      </ol>
+    </section>
+    <section>
+      <h2 class="type-section">Later</h2>
+      <ul class="rows type-label">
+        <li><span>Payments, Premium, referrals</span><span class="who type-caption">until there is a crowd</span></li>
+        <li><span>iPhone app, Play Store</span><span class="who type-caption">until there is a crowd</span></li>
+        <li><span>Cafés and businesses</span><span class="who type-caption">once a plan is meeting</span></li>
+        <li><span>Tournaments, calendar, people map</span><span class="who type-caption">after first plans</span></li>
+        <li><span>Web links, part 2</span><span class="who type-caption">after Release 18</span></li>
+      </ul>
+    </section>
+    <section>
+      <h2 class="type-section">Cut</h2>
+      <ul class="rows type-label">
+        <li><span>Three old sign-up drafts</span><span class="who type-caption">replaced by the new one</span></li>
+        <li><span>Laptop, back button, Go together</span><span class="who type-caption">done, in Release 17</span></li>
+        <li><span>Simplification plan, unslop</span><span class="who type-caption">done</span></li>
+        <li><span>Two check pages, one map fix</span><span class="who type-caption">overtaken</span></li>
+        <li><span>16 launch issues from November</span><span class="who type-caption">done or overtaken</span></li>
+      </ul>
+      <p class="type-caption sub">22 more drafts close by themselves when Release 18 lands.</p>
+    </section>
+    <section>
+      <h2 class="type-section">Old questions, closed</h2>
+      <ul class="rows type-label">
+        <li><span>Launch on 27 Nov, then 4 Dec?</span><span class="who type-caption">both passed</span></li>
+        <li><span>13, 20 or 25 sign-up pages?</span><span class="who type-caption">you said: optional at first</span></li>
+        <li><span>Your weekly thing near Imperial?</span><span class="who type-caption">you said: not one plan</span></li>
+        <li><span>The fish: depth 1, 2 or 3?</span><span class="who type-caption">the pack replaced it</span></li>
+        <li><span>A vote on the day or place?</span><span class="who type-caption">your research: no</span></li>
+        <li><span>51 older ones, since June</span><span class="who type-caption">40 closed, 11 later</span></li>
+      </ul>
+    </section>
+    <section class="ask">
+      <h2 class="type-section">One question</h2>
+      <p class="type-label">On 8 Dec you ordered Release 18 to wait for the new fish and the campaign changes. Since then the fish got a new idea, not yet approved, and the campaign changes went back to research.</p>
+      <ol class="type-label">
+        <li>Land the 25 finished changes now. The fish and the campaign changes go in Release 19.</li>
+        <li>Keep waiting.</li>
+      </ol>
+      <p class="type-caption sub">Advice: 1. The privacy fixes go out now, and the fish gets the time it needs.</p>
+    </section>
+  </div>
+  <p class="type-caption sub foot">Every draft, board row and question, with why: private project records (reference redacted).</p>
+</main>
+
+</body></html>
