@@ -1,0 +1,378 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<meta charset="utf-8">
+<title>Zefxi, all fronts</title>
+
+
+<style>
+@font-face { font-family: 'ZefxiBrand'; src: url(assets/font-5fcf12a9b5b175ca.ttf) format('truetype'); font-weight: 300; font-style: normal; }
+@font-face { font-family: 'ZefxiUi'; src: url(assets/font-6383bd9f81e56d61.ttf) format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'ZefxiUi'; src: url(assets/font-d846bf4ff042a2d9.ttf) format('truetype'); font-weight: 300; font-style: normal; }
+@font-face { font-family: 'ZefxiQuestion'; src: url(assets/font-7b99138ffa3baab8.ttf) format('truetype'); font-weight: 400; font-style: normal; }
+* { font-optical-sizing: none; font-synthesis: none; }
+h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, figure, figcaption, blockquote, small, button, input, select, textarea, label, th, td, caption { font: inherit; margin: 0; }
+body { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 21px; font-weight: 400; letter-spacing: 0px; }
+.type-display { font-family: ZefxiBrand, serif; font-size: 26px; line-height: 30px; font-weight: 300; letter-spacing: 0px; }
+.type-section { font-family: ZefxiBrand, serif; font-size: 17px; line-height: 22px; font-weight: 300; letter-spacing: 0px; }
+.type-read { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0px; }
+.type-body { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 21px; font-weight: 400; letter-spacing: 0px; }
+.type-label { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 19px; font-weight: 400; letter-spacing: 0px; }
+.type-caption { font-family: ZefxiUi, sans-serif; font-size: 12px; line-height: 16px; font-weight: 300; letter-spacing: 0px; }
+.type-fine { font-family: ZefxiUi, sans-serif; font-size: 11px; line-height: 15px; font-weight: 300; letter-spacing: 0px; }
+.type-question { font-family: ZefxiQuestion, serif; font-size: 26px; line-height: 32px; font-weight: 400; letter-spacing: 0px; }
+</style>
+<style>
+
+:root {
+  --paper: #faf9f5;
+  --card: #ffffff;
+  --ink: #141413;
+  --soft: #4a4945;
+  --faint: #706f69;
+  --line: #e4e2da;
+  --quiet: #d8d6ce;
+  --accent: #a55f40;
+  --accent-soft: #f2e3d3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #2b2a27;
+    --card: #35342f;
+    --ink: #f5f4ef;
+    --soft: #c2c0b6;
+    --faint: #a8a69d;
+    --line: #4a4843;
+    --quiet: #57554f;
+    --accent: #e08a6b;
+    --accent-soft: #4a3a31;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --paper: #2b2a27;
+  --card: #35342f;
+  --ink: #f5f4ef;
+  --soft: #c2c0b6;
+  --faint: #a8a69d;
+  --line: #4a4843;
+  --quiet: #57554f;
+  --accent: #e08a6b;
+  --accent-soft: #4a3a31;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  margin: 0;
+  padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: clip;
+}
+main { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; }
+section { display: flex; flex-direction: column; gap: 14px; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+.soft { color: var(--soft); }
+.faint { color: var(--faint); }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+ul.dots { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+
+.split { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) auto; gap: 10px 12px; align-items: center; }
+.bar { display: flex; height: 22px; border-radius: 4px; overflow: hidden; background: var(--quiet); }
+.bar i { display: block; height: 100%; background: var(--accent); min-width: 3px; }
+.num { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.zero { display: flex; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.key span::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--quiet); }
+.key span.r::before { background: var(--accent); }
+
+
+.lane { display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr); gap: 8px 12px; align-items: center; }
+.track { position: relative; height: 26px; border-bottom: 1px solid var(--line); }
+.track i { position: absolute; top: 7px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--quiet); box-shadow: 0 0 0 2px var(--card); }
+.track i.r { background: var(--accent); }
+.track i.o { background: transparent; border: 2px solid var(--accent); }
+.track .flat { position: absolute; left: 0; right: 0; top: 12px; border-top: 2px dashed var(--accent); }
+.months { position: relative; height: 20px; }
+.months span { position: absolute; transform: translateX(-50%); color: var(--faint); }
+
+
+.tally { display: grid; grid-template-columns: minmax(0, 8em) minmax(0, 1fr) auto; gap: 10px 12px; align-items: center; }
+.units { display: flex; flex-wrap: wrap; gap: 5px; }
+.units i { width: 14px; height: 14px; border-radius: 50%; background: var(--soft); }
+.units.d i { background: var(--quiet); }
+.units.s i { background: transparent; border: 2px solid var(--soft); }
+.causes { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 2.5em; gap: 8px 12px; align-items: center; }
+.causes .bar { height: 14px; background: transparent; }
+.causes .bar i { background: var(--soft); }
+
+
+.fronts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.front { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.front header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.state { white-space: nowrap; border-radius: 999px; padding: 0 10px; border: 1px solid var(--line); color: var(--soft); }
+.state.red { border-color: var(--accent); color: var(--accent); }
+.front dl { margin: 0; display: grid; grid-template-columns: 3.6em minmax(0, 1fr); gap: 4px 10px; }
+.front dt { color: var(--faint); }
+
+
+.route { list-style: none; margin: 0; padding: 0; position: relative; display: flex; flex-direction: column; gap: 14px; }
+.route::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; border-left: 2px solid var(--accent); }
+.route li { position: relative; padding-left: 30px; display: flex; flex-direction: column; gap: 2px; }
+.route li::before { content: ''; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
+.route li.big::before { background: var(--accent); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+
+
+.meters { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; align-items: baseline; }
+.meters .when { color: var(--faint); white-space: nowrap; text-align: right; }
+.rule { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.rule div { border-left: 2px solid var(--accent); padding-left: 12px; }
+
+.shapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; }
+.shape { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.shape.here { border: 2px dashed var(--accent); }
+details summary { cursor: pointer; color: var(--accent); }
+details ul { margin-top: 10px; }
+.ask { border: 1px solid var(--accent); border-radius: 14px; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+.src li { overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .split { grid-template-columns: minmax(0, 1fr) auto; }
+  .split .lbl { grid-column: 1 / -1; margin-bottom: -6px; }
+  .lane { grid-template-columns: minmax(0, 1fr); }
+  .tally { grid-template-columns: minmax(0, 1fr) auto; }
+  .tally .lbl { grid-column: 1 / -1; margin-bottom: -6px; }
+  .causes { grid-template-columns: minmax(0, 8em) minmax(0, 1fr) 2em; }
+}
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:12px">
+    <p class="type-caption faint">Zefxi, all fronts</p>
+    <h1 class="type-display">Not stupid. Wrong order: people come next.</h1>
+    <ul class="dots type-read">
+      <li>No record yet of anyone outside the team using Zefxi.</li>
+      <li>So nobody knows yet if the idea works. A real table will show it.</li>
+      <li>Next: your weekly café table from 13 January. Build in parallel only what it needs.</li>
+    </ul>
+    <nav class="type-caption"><ul>
+      <li><a href="#work">The work</a></li><li><a href="#others">The others</a></li><li><a href="#fronts">The fronts</a></li><li><a href="#path">The path</a></li><li><a href="#made">How this was made</a></li><li><a href="#ask">The question</a></li>
+    </ul></nav>
+  </header>
+
+  <section id="work">
+    <h2 class="type-section">Where six months went</h2>
+    <div class="box">
+      <div class="key type-caption"><span>building and design</span><span class="r">reaching people</span></div>
+      <div class="split type-body">
+        <span class="lbl">Code changes</span><div class="bar" role="img" aria-label="5 of 658"><i style="width:0.8%"></i></div><span class="num">5 of 658</span>
+        <span class="lbl">Pages we showed you</span><div class="bar" role="img" aria-label="15 of 448"><i style="width:3.3%"></i></div><span class="num">15 of 448</span>
+        <span class="lbl">Decisions we asked you</span><div class="bar" role="img" aria-label="16 of 727"><i style="width:2.2%"></i></div><span class="num">16 of 727</span>
+      </div>
+      <div class="zero"><span class="type-display">0</span><span class="type-body soft">outside users on record</span></div>
+    </div>
+    <p class="type-caption faint">Counted on GitHub, 22 Jun to 10 Dec.</p>
+
+    <div class="box" role="img" aria-label="Timeline: launch set for nine dates, five plans to reach people, no person reached">
+      <div class="lane type-caption">
+        <span>Launch dates set: 9</span>
+        <div class="track"><i class="r" style="left:49.1%"></i><i class="r" style="left:59.1%"></i><i class="r" style="left:64.9%"></i><i class="r" style="left:78.4%"></i><i class="r" style="left:81.9%"></i><i class="r" style="left:83.6%"></i><i class="r" style="left:86.5%"></i><i class="r" style="left:92.4%"></i><i class="r" style="left:94.2%"></i></div>
+        <span>Plans to reach people: 5</span>
+        <div class="track"><i class="o" style="left:34.5%"></i><i class="o" style="left:50.9%"></i><i class="o" style="left:85.4%"></i><i class="o" style="left:91.8%"></i><i class="o" style="left:99%"></i></div>
+        <span>People reached: 0</span>
+        <div class="track"></div>
+        <span></span>
+        <div class="months"><span style="left:5.3%">Jul</span><span style="left:23.4%">Aug</span><span style="left:41.5%">Sep</span><span style="left:59.1%">Oct</span><span style="left:77.2%">Nov</span><span style="left:94.7%">Dec</span></div>
+      </div>
+    </div>
+
+    <ul class="dots type-body">
+      <li>Built: 18 releases, zefxi.com live, plan links open without an account.</li>
+      <li>Ready for real people: block and report, nightly backups with a tested restore.</li>
+      <li>Not on record: a conversation with a would-be member, host or café.</li>
+    </ul>
+  </section>
+
+  <section id="others">
+    <h2 class="type-section">What the others show</h2>
+    <div class="box">
+      <p class="type-label">32 friend and meet-up apps</p>
+      <div class="tally type-body">
+        <span class="lbl">Died or dormant</span><div class="units d" role="img" aria-label="13"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="num">13</span>
+        <span class="lbl">Shrank</span><div class="units s" role="img" aria-label="7"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="num">7</span>
+        <span class="lbl">Alive</span><div class="units" role="img" aria-label="12"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="num">12</span>
+      </div>
+      <p class="type-label">Why the 20 faded</p>
+      <div class="causes type-body">
+        <span>People did not come back</span><div class="bar"><i style="width:45%"></i></div><span class="num">9</span>
+        <span>Money ran out</span><div class="bar"><i style="width:40%"></i></div><span class="num">8</span>
+        <span>Safety and trust</span><div class="bar"><i style="width:25%"></i></div><span class="num">5</span>
+        <span>Too few in one place</span><div class="bar"><i style="width:20%"></i></div><span class="num">4</span>
+        <span>Nobody heard of them</span><div class="bar"><i style="width:10%"></i></div><span class="num">2+</span>
+        <span>Fake users</span><div class="bar"><i style="width:5%"></i></div><span class="num">1</span>
+      </div>
+    </div>
+    <p class="type-caption faint">32 we picked, not all.</p>
+
+    <div class="shapes">
+      <div class="shape"><p class="type-label">The company runs the table</p><p class="type-caption soft">Timeleft, 222</p><p class="type-caption">Alive, paid</p></div>
+      <div class="shape"><p class="type-label">Serve hosts who already have people</p><p class="type-caption soft">Partiful, Luma, Meetup, Eventbrite</p><p class="type-caption">Alive</p></div>
+      <div class="shape here"><p class="type-label">Members host strangers, free</p><p class="type-caption soft">Zefxi as built</p><p class="type-caption">No survivor among the 32</p></div>
+    </div>
+    <p class="type-caption faint">Your café table is the first kind.</p>
+
+    <ul class="dots type-body">
+      <li>Reach alone: <a href="https://techcrunch.com/2023/10/19/discord-kills-gas-anonymous-compliments-app-bought-nine-months-ago" rel="noopener noreferrer">Gas</a> fell to 2,900 downloads a month within a year. <a href="https://dev.ua/en/news/zakryttia-ramle-1785231562" rel="noopener noreferrer">Ramle</a> paid about $1 an install and closed the same year.</li>
+      <li>What lasted had a fixed slot and a person there. parkrun began with 13 runners. <a href="https://timfrin.substack.com/p/inside-timelefts-journey-to-connecting" rel="noopener noreferrer">Timeleft</a> began on a form, a WhatsApp group and a payment link.</li>
+      <li>Building first also worked: Partiful stayed a web app for years, and every invite brought new people.</li>
+      <li>In London today: Timeleft dinners, Meetup groups, Bumble For Friends, free <a href="https://luma.com/pricing" rel="noopener noreferrer">Luma</a> pages.</li>
+    </ul>
+  </section>
+
+  <section id="fronts">
+    <h2 class="type-section">The fronts</h2>
+    <div class="fronts type-caption">
+      <article class="front"><header><span class="type-label">People and reach</span><span class="state red">Open</span></header>
+        <dl><dt>World</dt><dd>6 of 6 solo builders: <a aria-disabled="true" title="Private reference omitted">getting found</a> is the hard part.</dd><dt>Now</dt><dd>No channel running.</dd><dt>Next</dt><dd>In person first. Then show real tables in public, not the app.</dd></dl></article>
+      <article class="front"><header><span class="type-label">Hosts and places</span><span class="state red">Open</span></header>
+        <dl><dt>World</dt><dd>Organisers have free tools: Luma, WhatsApp.</dd><dt>Now</dt><dd>No host yet.</dd><dt>Next</dt><dd>Offer them guests: Zefxi brings people to their session.</dd></dl></article>
+      <article class="front"><header><span class="type-label">The idea</span><span class="state red">Open</span></header>
+        <dl><dt>World</dt><dd>No friend app publishes its return rate.</dd><dt>Now</dt><dd>Real fit needs <a href="https://a16z.com/2023/03/03/how-to-benchmark-your-social-app/" rel="noopener noreferrer">thousands of users</a>. 12 weeks can test one table.</dd><dt>Next</dt><dd>Ten conversations, then one table people come back to.</dd></dl></article>
+      <article class="front"><header><span class="type-label">The AI era</span><span class="state red">Open</span></header>
+        <dl><dt>World</dt><dd>A new name shows in <a href="https://visible.seranking.com/blog/llm-visibility-for-a-new-brand/" rel="noopener noreferrer">2% of AI answers</a> on its topic.</dd><dt>Now</dt><dd>Search and AI cannot read our plans yet.</dd><dt>Next</dt><dd>Real plans listed on Luma and Meetup too.</dd></dl></article>
+      <article class="front"><header><span class="type-label">Stores and links</span><span class="state red">Open</span></header>
+        <dl><dt>World</dt><dd>Instagram opens links in its own browser.</dd><dt>Now</dt><dd>No iPhone app. <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en-GB" rel="noopener noreferrer">Play</a> needs 12 real testers for 14 days. Every link shows the same preview.</dd><dt>Next</dt><dd>Web first. Page titles in words people search: meet people, make friends.</dd></dl></article>
+      <article class="front"><header><span class="type-label">Time at the table</span><span class="state red">Open</span></header>
+        <dl><dt>World</dt><dd>Agents can test the app. Only people can come back.</dd><dt>Now</dt><dd>No one at a table weekly yet.</dd><dt>Next</dt><dd>4 to 6 hours a week in person. Agents do the rest.</dd></dl></article>
+      <article class="front"><header><span class="type-label">Coming back</span><span class="state">Built, untested</span></header>
+        <dl><dt>World</dt><dd>A fixed slot, a person, a reminder.</dd><dt>Now</dt><dd>Repeat and Same time next week, built.</dd><dt>Next</dt><dd>Same night, same place, every week.</dd></dl></article>
+      <article class="front"><header><span class="type-label">Trust and safety</span><span class="state">Built, untested</span></header>
+        <dl><dt>World</dt><dd>Strangers meeting. One incident can end it.</dd><dt>Now</dt><dd>Block, report, takedown. No routine for a real night yet.</dd><dt>Next</dt><dd>Public café, 4 or more, first names, reports read the same day.</dd></dl></article>
+      <article class="front"><header><span class="type-label">Money</span><span class="state">Fine</span></header>
+        <dl><dt>World</dt><dd>AI agents cost more than the servers.</dd><dt>Now</dt><dd>Servers about £0 to £10 a month.</dd><dt>Next</dt><dd>After 8 free weeks, your £4.99 seat (23 Nov), if the table works.</dd></dl></article>
+      <article class="front"><header><span class="type-label">Brand</span><span class="state">Fine</span></header>
+        <dl><dt>World</dt><dd>Feeds are full of AI-made posts.</dd><dt>Now</dt><dd>The fish. Your phrases.</dd><dt>Next</dt><dd>Photos of real tables, with consent.</dd></dl></article>
+    </div>
+    <div class="box">
+      <p class="type-label">Law, privacy, age, in three steps</p>
+      <p class="type-caption faint">Not legal advice.</p>
+      <div class="rule type-caption">
+        <div><p class="type-label">Before the first stranger</p>
+          <ul class="dots">
+            <li>18+ birthday on every door.</li>
+            <li>Terms: report child abuse to the UK's <a href="https://www.legislation.gov.uk/ukpga/2023/50/section/66" rel="noopener noreferrer">National Crime Agency</a>, not the US body.</li>
+            <li>A postal address on the site.</li>
+            <li>Politics, religion, diet: hidden until a <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/what-is-special-category-data/" rel="noopener noreferrer">separate yes</a>.</li>
+          </ul></div>
+        <div><p class="type-label">Within 3 months of opening</p><p>The <a href="https://www.legislation.gov.uk/ukpga/2023/50/schedule/3" rel="noopener noreferrer">Online Safety</a> risk and children's access assessments, written. The privacy notice completed.</p></div>
+        <div><p class="type-label">Before charging</p><p>A company, insurance, an accountant. A public-liability quote is free now.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="path">
+    <h2 class="type-section">The path</h2>
+    <ol class="route type-body">
+      <li><span class="type-label">Now to 22 Dec</span><span class="soft">Ten conversations: staff, PhDs, two organisers.</span></li>
+      <li><span class="type-label">Week of 4 Jan</span><span class="soft">Ask in person: three club committees, two organisers near campus.</span></li>
+      <li class="big"><span class="type-label">Wed 13 Jan, 18:30</span><span class="soft">The café table. Board games, 12 seats, you there.</span></li>
+      <li><span class="type-label">Tue 19 Jan</span><span class="soft">The <a href="https://www-n.imperialcollegeunion.org/whats-on/events/welcome-back-fair-2027" rel="noopener noreferrer">Welcome Back Fair</a>. Ask ten committees.</span></li>
+      <li><span class="type-label">From 25 Jan</span><span class="soft">Organisers' sessions listed as plans, with their OK. Posts point only at listed plans.</span></li>
+      <li class="big"><span class="type-label">31 Jan</span><span class="soft">4 or more each week; 3 back within 3 weeks. No table: fix reach, not the app.</span></li>
+      <li class="big"><span class="type-label">28 Feb</span><span class="soft">5 regulars, 3 visits each; 3 brought by someone else. Then a second interest.</span></li>
+      <li class="big"><span class="type-label">28 Mar</span><span class="soft">A second host? Decide: go on, change course, or pause features.</span></li>
+    </ol>
+    <div class="box">
+      <p class="type-label">If it stalls</p>
+      <ul class="dots type-caption">
+        <li>Once, not twice: change night, place, activity or host, one at a time.</li>
+        <li>Back, but the app loses them: only then build more.</li>
+        <li>Two changes failed: an organiser who has people, or people new to London.</li>
+      </ul>
+      <p class="type-caption soft">Your measure: people who met someone new there, and met them again.</p>
+    </div>
+
+    <div class="two">
+      <div class="box"><p class="type-label">Build in parallel</p>
+        <ul class="dots type-caption">
+          <li>A link preview that shows the plan: title, day, place.</li>
+          <li>Book a seat with name, birthday and email, inside Instagram.</li>
+          <li>The reminder the day before. The next date.</li>
+          <li>A list of who came.</li>
+          <li>Analytics that answer: who finished sign-up, found a plan, came.</li>
+        </ul></div>
+      <div class="box"><p class="type-label">Later, once the table has met twice</p><p class="type-caption faint">Your call</p>
+        <ul class="dots type-caption">
+          <li>New features and design rounds beyond what you approved today.</li>
+          <li>Premium, payments, referrals, tournaments, venue pages.</li>
+          <li>Play's 12-tester run. An Android widget.</li>
+          <li>A place for members to suggest ideas.</li>
+        </ul></div>
+    </div>
+
+    <div class="two">
+      <div class="box"><p class="type-label">This week</p>
+        <ul class="dots type-caption">
+          <li>Book three of the ten conversations.</li>
+          <li>Go to one London social as a guest.</li>
+          <li>The data regulator's (<a href="https://ico.org.uk/for-organisations/data-protection-fee/" rel="noopener noreferrer">ICO</a>) fee check: likely £52 a year.</li>
+          <li>Imperial's outside-interest form.</li>
+          <li>Claim @zefxi on Instagram, TikTok, LinkedIn.</li>
+        </ul></div>
+      <div class="box"><p class="type-label">Your two questions today</p>
+        <ul class="dots type-caption">
+          <li>Events from Facebook groups? Yes, with each organiser's OK, shown as theirs.</li>
+          <li>From Instagram? A short <a href="https://living360.uk/?p=34544" rel="noopener noreferrer">video of a real table</a> brings strangers; a post about the app does not.</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section id="made">
+    <h2 class="type-section">How this was made</h2>
+    <ul class="dots type-caption">
+      <li>Five experts and a skeptic, Opus 5.5 at extra high, with <a aria-disabled="true" title="Private reference omitted">[private reference]</a>: six solo app builders.</li>
+      <li>Against the <a href="https://www.danshapiro.com/blog/2026/12/search-smuggling/" rel="noopener noreferrer">article</a>'s trap: every search logged, each expert also searched against its own guess.</li>
+      <li>Not confirmed: any friend app's return rate, Ofcom's age wording, your AI spend.</li>
+    </ul>
+    <details class="type-caption"><summary>Sources, 25 links</summary>
+      <ul class="dots src">
+        <li><a href="https://www.danshapiro.com/blog/2026/12/search-smuggling/" rel="noopener noreferrer">Dan Shapiro, Search smuggling, 8 Dec 2026</a></li>
+        <li><a aria-disabled="true" title="Private reference omitted">[private reference], what six solo app builders learned, 10 Dec 2026</a></li>
+        <li><a href="https://a16z.com/2023/03/03/how-to-benchmark-your-social-app/" rel="noopener noreferrer">a16z, How to benchmark your social app, 3 Mar 2023</a></li>
+        <li><a href="https://fortune.com/2023/06/25/irl-shutting-down-startup-admits-95-percent-of-messaging-app-users-were-fake/" rel="noopener noreferrer">Fortune, IRL shuts down, 95% of users fake, 25 Jun 2023</a></li>
+        <li><a href="https://techcrunch.com/2023/10/19/discord-kills-gas-anonymous-compliments-app-bought-nine-months-ago" rel="noopener noreferrer">TechCrunch, Discord shuts Gas, 19 Oct 2023</a></li>
+        <li><a href="https://dev.ua/en/news/zakryttia-ramle-1785231562" rel="noopener noreferrer">dev.ua, Ramle closes, 28 Jul 2026</a></li>
+        <li><a href="https://timfrin.substack.com/p/inside-timelefts-journey-to-connecting" rel="noopener noreferrer">Timeleft's founder interview, 9 Oct 2025</a></li>
+        <li><a href="https://fortune.com/2026/11/22/222-real-roots-timeleft-friendship-apps-loneliness-startups/" rel="noopener noreferrer">Fortune, 222, Real Roots and Timeleft, 22 Nov 2026</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10431652" rel="noopener noreferrer">parkrun return rates, PLOS Global Public Health, 16 Aug 2023</a></li>
+        <li><a href="https://hci.stanford.edu/publications/2013/submissions/catalyst-cscw14.pdf" rel="noopener noreferrer">Catalyst, Stanford, 2014</a></li>
+        <li><a href="https://news.ku.edu/2018/03/06/study-reveals-number-hours-it-takes-make-friend" rel="noopener noreferrer">Hours to make a friend, University of Kansas, 2018</a></li>
+        <li><a href="https://www.cochrane.org/CD007458" rel="noopener noreferrer">Cochrane, text reminders for appointments, 2013</a></li>
+        <li><a href="https://signalvnoise.com/posts/2751-scott-heiferman-looks-back-at-meetups-bet-the-company-moment-" rel="noopener noreferrer">Meetup's founder on charging, 2011</a></li>
+        <li><a href="https://luma.com/pricing" rel="noopener noreferrer">Luma pricing</a></li>
+        <li><a href="https://visible.seranking.com/blog/llm-visibility-for-a-new-brand/" rel="noopener noreferrer">SE Ranking, a new brand in AI answers, 6 Oct 2026 (vendor test)</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en-GB" rel="noopener noreferrer">Google Play, testing for new personal accounts</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/112622" rel="noopener noreferrer">Google Play service fees</a></li>
+        <li><a href="https://www.legislation.gov.uk/ukpga/2023/50/schedule/3" rel="noopener noreferrer">Online Safety Act 2023, Schedule 3</a></li>
+        <li><a href="https://www.legislation.gov.uk/ukpga/2023/50/section/66" rel="noopener noreferrer">Online Safety Act 2023, section 66</a></li>
+        <li><a href="https://ico.org.uk/for-organisations/data-protection-fee/" rel="noopener noreferrer">ICO, data protection fee</a></li>
+        <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/what-is-special-category-data/" rel="noopener noreferrer">ICO, special category data</a></li>
+        <li><a href="https://supabase.com/pricing" rel="noopener noreferrer">Supabase pricing</a></li>
+        <li><a href="https://www-n.imperialcollegeunion.org/whats-on/events/welcome-back-fair-2027" rel="noopener noreferrer">Imperial College Union, Welcome Back Fair 2027</a></li>
+        <li><a href="https://www.imperial.ac.uk/admin-services/human-resources/procedures/external-interests/" rel="noopener noreferrer">Imperial, external interests (summary only; the page refused us)</a></li>
+        <li><a href="https://living360.uk/?p=34544" rel="noopener noreferrer">A London club grows from one video of a meet-up, living360, 2026</a></li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="ask" class="ask">
+    <p class="type-label">The one question</p>
+    <p class="type-read">Your café table, as you chose on 23 Nov: 12 seats, free, 8 weeks. Wednesdays from 13 January, 18:30 to 20:30, board games near South Kensington, you at the table. Yes, or which night and activity?</p>
+    <p class="type-caption soft">Can't be there? Say so: a London group that already meets hosts it.</p>
+  </section>
+</main>
+
+</body></html>
