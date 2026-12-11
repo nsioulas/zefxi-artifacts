@@ -30,6 +30,78 @@
         "path": "gallery/zefxi-channels/poster.jpg",
         "sha256": "dc5210c581f1b059acd0cc3907c725e49c0f6bd4ebc8445e3e7d8a4acfa9c645",
         "bytes": 88828
+      },
+      "html": {
+        "entry": "artifacts/8phQsTib1bH224o9MtnEhq/index.html",
+        "files": [
+          {
+            "path": "artifacts/8phQsTib1bH224o9MtnEhq/assets/font-5fcf12a9b5b175ca.ttf",
+            "sha256": "5fcf12a9b5b175ca924741c0a45714c7f5985667f49dadac1f4ad3cc63e6c0f0",
+            "bytes": 72444
+          },
+          {
+            "path": "artifacts/8phQsTib1bH224o9MtnEhq/assets/font-6383bd9f81e56d61.ttf",
+            "sha256": "6383bd9f81e56d61139884d8e42cb7b2146a11dde4efde55c8bff1e4c2c0bbe8",
+            "bytes": 96832
+          },
+          {
+            "path": "artifacts/8phQsTib1bH224o9MtnEhq/assets/font-7b99138ffa3baab8.ttf",
+            "sha256": "7b99138ffa3baab8616d8491dc6d75961c5ae568b206c5031fbc7bb127385428",
+            "bytes": 666632
+          },
+          {
+            "path": "artifacts/8phQsTib1bH224o9MtnEhq/assets/font-d846bf4ff042a2d9.ttf",
+            "sha256": "d846bf4ff042a2d9ff27109aeaf64228c94d88ab6cf7ba4ac6bacff018e73f34",
+            "bytes": 96728
+          },
+          {
+            "path": "artifacts/8phQsTib1bH224o9MtnEhq/assets/image-01.png",
+            "sha256": "ac9fe255c353907c747d5fcad0ccf9eff56db486b01af1635cc63bb1c13a76d5",
+            "bytes": 177035
+          },
+          {
+            "path": "artifacts/8phQsTib1bH224o9MtnEhq/assets/image-02.png",
+            "sha256": "36451741c692754a27e40af401a3e19414eb467dceb671e54e21ad696bd54110",
+            "bytes": 424044
+          },
+          {
+            "path": "artifacts/8phQsTib1bH224o9MtnEhq/assets/image-03.png",
+            "sha256": "d3e520557f7bfc4d395ea92c8b4bbead62d0a24754f8a97cdfca13aca0fc5f5d",
+            "bytes": 587914
+          },
+          {
+            "path": "artifacts/8phQsTib1bH224o9MtnEhq/index.html",
+            "sha256": "4d91456e300f6f844d7f8deda6898d51d895fbcbacde10d6bab8490c4f5ced24",
+            "bytes": 14251
+          }
+        ]
+      }
+    },
+    {
+      "slug": "notices-written-once",
+      "title": "Notices, written once",
+      "updatedAt": "2026-12-11T14:19:19Z",
+      "date": "2026-12-11",
+      "views": [
+        {
+          "label": "Phone",
+          "pdf": "gallery/notices-written-once/phone.pdf",
+          "viewer": "view/notices-written-once-phone.html",
+          "sha256": "4c914ab59bed22166b0e79ecef7effea4eb20d8e15983718c3801316c5dcabb7",
+          "bytes": 394232
+        },
+        {
+          "label": "Laptop",
+          "pdf": "gallery/notices-written-once/laptop.pdf",
+          "viewer": "view/notices-written-once-laptop.html",
+          "sha256": "1da89ced637b09288d54933eca90cfb96e9efaf0b5b66205415479d6dd821a04",
+          "bytes": 517608
+        }
+      ],
+      "poster": {
+        "path": "gallery/notices-written-once/poster.jpg",
+        "sha256": "fcad52d284438a2cf9e7c9653b8a99f4154d1d881b53fc2ef1fcdadc79671f0f",
+        "bytes": 72849
       }
     },
     {
@@ -57,6 +129,66 @@
         "path": "gallery/google-in-in-app-browsers/poster.jpg",
         "sha256": "2b5eb68ad32d9798e67407a957e0ac15aabb5c2b0983f30c139158ad2922c25a",
         "bytes": 67414
+      },
+      "html": {
+        "entry": "artifacts/LRkixLMVUmS6Fmuhyr3GQu/index.html",
+        "files": [
+          {
+            "path": "artifacts/LRkixLMVUmS6Fmuhyr3GQu/assets/font-5fcf12a9b5b175ca.ttf",
+            "sha256": "5fcf12a9b5b175ca924741c0a45714c7f5985667f49dadac1f4ad3cc63e6c0f0",
+            "bytes": 72444
+          },
+          {
+            "path": "artifacts/LRkixLMVUmS6Fmuhyr3GQu/assets/font-6383bd9f81e56d61.ttf",
+            "sha256": "6383bd9f81e56d61139884d8e42cb7b2146a11dde4efde55c8bff1e4c2c0bbe8",
+            "bytes": 96832
+          },
+          {
+            "path": "artifacts/LRkixLMVUmS6Fmuhyr3GQu/assets/font-7b99138ffa3baab8.ttf",
+            "sha256": "7b99138ffa3baab8616d8491dc6d75961c5ae568b206c5031fbc7bb127385428",
+            "bytes": 666632
+          },
+          {
+            "path": "artifacts/LRkixLMVUmS6Fmuhyr3GQu/assets/font-d846bf4ff042a2d9.ttf",
+            "sha256": "d846bf4ff042a2d9ff27109aeaf64228c94d88ab6cf7ba4ac6bacff018e73f34",
+            "bytes": 96728
+          },
+          {
+            "path": "artifacts/LRkixLMVUmS6Fmuhyr3GQu/assets/image-01.png",
+            "sha256": "4b986282d814bc9ac7d0b4504141e0b1204fd8864dbef10ef76380fcaf91f4d5",
+            "bytes": 247888
+          },
+          {
+            "path": "artifacts/LRkixLMVUmS6Fmuhyr3GQu/assets/image-02.png",
+            "sha256": "3c16b9a94bc494c04e0c7e723932d02245ed1232210406401f8b2a3e13751a18",
+            "bytes": 237952
+          },
+          {
+            "path": "artifacts/LRkixLMVUmS6Fmuhyr3GQu/assets/image-03.png",
+            "sha256": "4b986282d814bc9ac7d0b4504141e0b1204fd8864dbef10ef76380fcaf91f4d5",
+            "bytes": 247888
+          },
+          {
+            "path": "artifacts/LRkixLMVUmS6Fmuhyr3GQu/assets/image-04.png",
+            "sha256": "b4614a69b26534b2d0b5944812d27608d17d380d6a58fdbbaf92dc30f5cf9e48",
+            "bytes": 193805
+          },
+          {
+            "path": "artifacts/LRkixLMVUmS6Fmuhyr3GQu/assets/image-05.png",
+            "sha256": "c4dd987edb3a35a9309dad521741b087d36f40b4e582b451ba8670d0d0042503",
+            "bytes": 1168382
+          },
+          {
+            "path": "artifacts/LRkixLMVUmS6Fmuhyr3GQu/assets/image-06.png",
+            "sha256": "585287353a5fef9b96c73e1ff9a64ef219b318c9376c5cec5376acc240bdd951",
+            "bytes": 173282
+          },
+          {
+            "path": "artifacts/LRkixLMVUmS6Fmuhyr3GQu/index.html",
+            "sha256": "5bc2094ab391f12224ab8a248ed01934cba20e0bbba7bf26a2721fa60a86cd0e",
+            "bytes": 5204
+          }
+        ]
       }
     },
     {
@@ -111,6 +243,33 @@
         "path": "gallery/one-fish-journey-built/poster.jpg",
         "sha256": "75f9ec111d1f9f07e7e972ca387410871d2ec1cc259f87ee81301426a07ad7dd",
         "bytes": 36700
+      }
+    },
+    {
+      "slug": "code-mails-preview",
+      "title": "Code mails preview",
+      "updatedAt": "2026-12-11T10:48:22Z",
+      "date": "2026-12-11",
+      "views": [
+        {
+          "label": "Phone",
+          "pdf": "gallery/code-mails-preview/phone.pdf",
+          "viewer": "view/code-mails-preview-phone.html",
+          "sha256": "61f8c5d2f7bc39e874b73ce3bd2fabea297e6eef0258c8725fd2c76c575a27ae",
+          "bytes": 218617
+        },
+        {
+          "label": "Laptop",
+          "pdf": "gallery/code-mails-preview/laptop.pdf",
+          "viewer": "view/code-mails-preview-laptop.html",
+          "sha256": "f6ede7af6e471b9b11df313b9f65d5c53eef2702ce4ada5387f74e23d9495078",
+          "bytes": 260908
+        }
+      ],
+      "poster": {
+        "path": "gallery/code-mails-preview/poster.jpg",
+        "sha256": "b0e6ebbbebe17f234b722be7973611bb6853934dcd5eacebc47555606ea8dab9",
+        "bytes": 45270
       }
     },
     {
@@ -306,11 +465,31 @@
       }
     },
     {
-      "slug": "launch-where-we-are-8aa7f988",
+      "slug": "launch-where-we-are",
       "title": "Launch: where we are",
       "updatedAt": "2026-12-09T14:19:53Z",
       "date": "2026-12-09",
-      "views": [],
+      "views": [
+        {
+          "label": "Phone",
+          "pdf": "gallery/launch-where-we-are/phone.pdf",
+          "viewer": "view/launch-where-we-are-phone.html",
+          "sha256": "2efde994f50c3d6b6eeefbe7366b09e5b2b1a2e13295fa37a0f0925efc0a7fb4",
+          "bytes": 139971
+        },
+        {
+          "label": "Laptop",
+          "pdf": "gallery/launch-where-we-are/laptop.pdf",
+          "viewer": "view/launch-where-we-are-laptop.html",
+          "sha256": "d80ac05166c1ef4bbcbafd099aadd01db27926cb2f78f0f282b80692f7968016",
+          "bytes": 170062
+        }
+      ],
+      "poster": {
+        "path": "gallery/launch-where-we-are/poster.jpg",
+        "sha256": "b802ecd8fd2f6f1d88479080bdbacb280d6db4c2a083ea8023c2efe6d93e1461",
+        "bytes": 45449
+      },
       "html": {
         "entry": "artifacts/8nQHmqMdZHgUHgwNwnTCj2/index.html",
         "files": [
