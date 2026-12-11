@@ -114,6 +114,33 @@
       }
     },
     {
+      "slug": "plans-near-you-first",
+      "title": "Plans near you first",
+      "updatedAt": "2026-12-11T09:48:22Z",
+      "date": "2026-12-11",
+      "views": [
+        {
+          "label": "Phone",
+          "pdf": "gallery/plans-near-you-first/phone.pdf",
+          "viewer": "view/plans-near-you-first-phone.html",
+          "sha256": "dd1288c37fd051a1d78ff277ad2bdc2ce7f21b61ded28f80f4ec832800404fdc",
+          "bytes": 249931
+        },
+        {
+          "label": "Laptop",
+          "pdf": "gallery/plans-near-you-first/laptop.pdf",
+          "viewer": "view/plans-near-you-first-laptop.html",
+          "sha256": "2ac6f1ab8a5cfc8b64f5b16c07310a60ba44a3910f669ea5c4d771d136215513",
+          "bytes": 280373
+        }
+      ],
+      "poster": {
+        "path": "gallery/plans-near-you-first/poster.jpg",
+        "sha256": "7fdd40db066b192abf6dd0e9b2a4d7e44980b9136b4cd74ea314778b41853f36",
+        "bytes": 37134
+      }
+    },
+    {
       "slug": "lessons-decided-76d7e7b6",
       "title": "Lessons, decided",
       "updatedAt": "2026-12-11T09:29:49Z",
