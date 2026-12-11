@@ -10,6 +10,7 @@ Recent Zefxi artifacts from December 9–11, 2026. Dates use Los Angeles time.
 | 2026-12-11 | Google in in-app browsers | [Phone PDF](gallery/google-in-in-app-browsers/phone.pdf) · [Laptop PDF](gallery/google-in-in-app-browsers/laptop.pdf) |
 | 2026-12-11 | Where people find Zefxi | [Phone PDF](gallery/where-people-find-zefxi/phone.pdf) · [Laptop PDF](gallery/where-people-find-zefxi/laptop.pdf) |
 | 2026-12-11 | One fish journey, built | [Phone PDF](gallery/one-fish-journey-built/phone.pdf) · [Laptop PDF](gallery/one-fish-journey-built/laptop.pdf) |
+| 2026-12-11 | Plans near you first | [Phone PDF](gallery/plans-near-you-first/phone.pdf) · [Laptop PDF](gallery/plans-near-you-first/laptop.pdf) |
 | 2026-12-11 | Lessons, decided | [Open artifact](https://nsioulas.github.io/zefxi-artifacts/artifacts/R7dt8RDF145KJCP6D11qDX/index.html) |
 | 2026-12-11 | Spacing fixes | [Phone PDF](gallery/spacing-fixes/phone.pdf) · [Laptop PDF](gallery/spacing-fixes/laptop.pdf) |
 | 2026-12-10 | Zefxi, all fronts | [Open artifact](https://nsioulas.github.io/zefxi-artifacts/artifacts/AF6g6bafTfAxGxti9yFTAQ/index.html) |
