@@ -1,0 +1,137 @@
+{
+  "title": "Zefxi pages",
+  "startDate": "2026-12-09",
+  "endDate": "2026-12-11",
+  "timeZone": "America/Los_Angeles",
+  "representation": "Reviewed web artifacts and optional static PDF captures. PDF comparison controls and animations are not interactive.",
+  "items": [
+    {
+      "slug": "zefxi-one-plan-b397f578",
+      "title": "Zefxi, one plan",
+      "updatedAt": "2026-12-09T14:27:04Z",
+      "date": "2026-12-09",
+      "views": [],
+      "html": {
+        "entry": "artifacts/PaF3fvWPMYm6KSBQCUUvW4/index.html",
+        "files": [
+          {
+            "path": "artifacts/PaF3fvWPMYm6KSBQCUUvW4/assets/font-5fcf12a9b5b175ca.ttf",
+            "sha256": "5fcf12a9b5b175ca924741c0a45714c7f5985667f49dadac1f4ad3cc63e6c0f0",
+            "bytes": 72444
+          },
+          {
+            "path": "artifacts/PaF3fvWPMYm6KSBQCUUvW4/assets/font-6383bd9f81e56d61.ttf",
+            "sha256": "6383bd9f81e56d61139884d8e42cb7b2146a11dde4efde55c8bff1e4c2c0bbe8",
+            "bytes": 96832
+          },
+          {
+            "path": "artifacts/PaF3fvWPMYm6KSBQCUUvW4/assets/font-d846bf4ff042a2d9.ttf",
+            "sha256": "d846bf4ff042a2d9ff27109aeaf64228c94d88ab6cf7ba4ac6bacff018e73f34",
+            "bytes": 96728
+          },
+          {
+            "path": "artifacts/PaF3fvWPMYm6KSBQCUUvW4/index.html",
+            "sha256": "0b81e7cceea52a5f5d51200e86162341660e3c062e25e064abe1e5961facc3c1",
+            "bytes": 11205
+          }
+        ]
+      }
+    },
+    {
+      "slug": "launch-where-we-are-8aa7f988",
+      "title": "Launch: where we are",
+      "updatedAt": "2026-12-09T14:19:53Z",
+      "date": "2026-12-09",
+      "views": [],
+      "html": {
+        "entry": "artifacts/8nQHmqMdZHgUHgwNwnTCj2/index.html",
+        "files": [
+          {
+            "path": "artifacts/8nQHmqMdZHgUHgwNwnTCj2/assets/font-5fcf12a9b5b175ca.ttf",
+            "sha256": "5fcf12a9b5b175ca924741c0a45714c7f5985667f49dadac1f4ad3cc63e6c0f0",
+            "bytes": 72444
+          },
+          {
+            "path": "artifacts/8nQHmqMdZHgUHgwNwnTCj2/assets/font-6383bd9f81e56d61.ttf",
+            "sha256": "6383bd9f81e56d61139884d8e42cb7b2146a11dde4efde55c8bff1e4c2c0bbe8",
+            "bytes": 96832
+          },
+          {
+            "path": "artifacts/8nQHmqMdZHgUHgwNwnTCj2/assets/font-d846bf4ff042a2d9.ttf",
+            "sha256": "d846bf4ff042a2d9ff27109aeaf64228c94d88ab6cf7ba4ac6bacff018e73f34",
+            "bytes": 96728
+          },
+          {
+            "path": "artifacts/8nQHmqMdZHgUHgwNwnTCj2/index.html",
+            "sha256": "1c2cced4ea90ac9fc890b22bef28699927f81b277cdeebc19ddba0b39d0f04a4",
+            "bytes": 6379
+          }
+        ]
+      }
+    },
+    {
+      "slug": "zefxi-plan-bd600c71",
+      "title": "Zefxi plan",
+      "updatedAt": "2026-12-09T14:19:47Z",
+      "date": "2026-12-09",
+      "views": [],
+      "html": {
+        "entry": "artifacts/A6KvTZxXn7tXsumkKwwTv9/index.html",
+        "files": [
+          {
+            "path": "artifacts/A6KvTZxXn7tXsumkKwwTv9/assets/font-5fcf12a9b5b175ca.ttf",
+            "sha256": "5fcf12a9b5b175ca924741c0a45714c7f5985667f49dadac1f4ad3cc63e6c0f0",
+            "bytes": 72444
+          },
+          {
+            "path": "artifacts/A6KvTZxXn7tXsumkKwwTv9/assets/font-6383bd9f81e56d61.ttf",
+            "sha256": "6383bd9f81e56d61139884d8e42cb7b2146a11dde4efde55c8bff1e4c2c0bbe8",
+            "bytes": 96832
+          },
+          {
+            "path": "artifacts/A6KvTZxXn7tXsumkKwwTv9/assets/font-d846bf4ff042a2d9.ttf",
+            "sha256": "d846bf4ff042a2d9ff27109aeaf64228c94d88ab6cf7ba4ac6bacff018e73f34",
+            "bytes": 96728
+          },
+          {
+            "path": "artifacts/A6KvTZxXn7tXsumkKwwTv9/index.html",
+            "sha256": "25bfc1bc2631c753ec48560913c74147470c030d5d849d55f862d221c3a456c7",
+            "bytes": 8840
+          }
+        ]
+      }
+    },
+    {
+      "slug": "zefxi-cleanup-7dc37ecd",
+      "title": "Zefxi cleanup",
+      "updatedAt": "2026-12-09T12:56:12Z",
+      "date": "2026-12-09",
+      "views": [],
+      "html": {
+        "entry": "artifacts/3ymfb3YT2jJepbUB576bKT/index.html",
+        "files": [
+          {
+            "path": "artifacts/3ymfb3YT2jJepbUB576bKT/assets/font-5fcf12a9b5b175ca.ttf",
+            "sha256": "5fcf12a9b5b175ca924741c0a45714c7f5985667f49dadac1f4ad3cc63e6c0f0",
+            "bytes": 72444
+          },
+          {
+            "path": "artifacts/3ymfb3YT2jJepbUB576bKT/assets/font-6383bd9f81e56d61.ttf",
+            "sha256": "6383bd9f81e56d61139884d8e42cb7b2146a11dde4efde55c8bff1e4c2c0bbe8",
+            "bytes": 96832
+          },
+          {
+            "path": "artifacts/3ymfb3YT2jJepbUB576bKT/assets/font-d846bf4ff042a2d9.ttf",
+            "sha256": "d846bf4ff042a2d9ff27109aeaf64228c94d88ab6cf7ba4ac6bacff018e73f34",
+            "bytes": 96728
+          },
+          {
+            "path": "artifacts/3ymfb3YT2jJepbUB576bKT/index.html",
+            "sha256": "b9563fa9b05fcb20ba0f0f7ec1cc8b808e0482e8382995509a553e34228e4671",
+            "bytes": 9653
+          }
+        ]
+      }
+    }
+  ]
+}

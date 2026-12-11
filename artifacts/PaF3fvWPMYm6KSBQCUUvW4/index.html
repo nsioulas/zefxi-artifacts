@@ -1,0 +1,233 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Zefxi, one plan</title>
+
+<style>
+@font-face { font-family: 'ZefxiBrand'; src: url(assets/font-5fcf12a9b5b175ca.ttf) format('truetype'); font-weight: 300; font-style: normal; }
+@font-face { font-family: 'ZefxiUi'; src: url(assets/font-6383bd9f81e56d61.ttf) format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'ZefxiUi'; src: url(assets/font-d846bf4ff042a2d9.ttf) format('truetype'); font-weight: 300; font-style: normal; }
+* { font-optical-sizing: none; font-synthesis: none; }
+h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, figure, figcaption, blockquote, small, button, input, select, textarea, label, th, td, caption { font: inherit; margin: 0; }
+body { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 21px; font-weight: 400; letter-spacing: 0px; }
+.type-display { font-family: ZefxiBrand, serif; font-size: 26px; line-height: 30px; font-weight: 300; letter-spacing: 0px; }
+.type-section { font-family: ZefxiBrand, serif; font-size: 19px; line-height: 24px; font-weight: 300; letter-spacing: 0px; }
+.type-read { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0px; }
+.type-body { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 21px; font-weight: 400; letter-spacing: 0px; }
+.type-label { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 19px; font-weight: 400; letter-spacing: 0px; }
+.type-caption { font-family: ZefxiUi, sans-serif; font-size: 12px; line-height: 16px; font-weight: 300; letter-spacing: 0px; }
+.type-fine { font-family: ZefxiUi, sans-serif; font-size: 11px; line-height: 15px; font-weight: 300; letter-spacing: 0px; }
+</style>
+<style>
+  
+  :root {
+    --paper: #faf9f5;
+    --card: #ffffff;
+    --ink: #141413;
+    --soft: #4a4945;
+    --faint: #706f69;
+    --line: #e4e2da;
+    --accent: #a55f40;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --paper: #2b2a27;
+      --card: #35342f;
+      --ink: #f5f4ef;
+      --soft: #c2c0b6;
+      --faint: #a8a69d;
+      --line: #4a4843;
+      --accent: #e08a6b;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme='dark'] {
+    --paper: #2b2a27;
+    --card: #35342f;
+    --ink: #f5f4ef;
+    --soft: #c2c0b6;
+    --faint: #a8a69d;
+    --line: #4a4843;
+    --accent: #e08a6b;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    padding-block: 40px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lede {
+    color: var(--soft);
+  }
+  .rows {
+    list-style: none;
+    padding: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .rows li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 13px 16px;
+  }
+  .rows li + li {
+    border-top: 1px solid var(--line);
+  }
+  .rows .who {
+    color: var(--faint);
+    text-align: right;
+  }
+  .rows .note {
+    grid-column: 1 / -1;
+    color: var(--faint);
+  }
+  .steps {
+    counter-reset: n;
+  }
+  .steps li {
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+  }
+  .steps li::before {
+    counter-increment: n;
+    content: counter(n);
+    color: var(--accent);
+  }
+  .steps .note {
+    grid-column: 2 / -1;
+  }
+  .ask ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.ask { gap: 14px; }
+.why { color: var(--faint); }
+.pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .pair > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .sub {
+    color: var(--faint);
+  }
+  .scroll {
+    overflow-x: auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    padding: 11px 16px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  th:first-child,
+  td:first-child {
+    text-align: left;
+  }
+  thead th {
+    color: var(--faint);
+  }
+  tbody tr {
+    border-top: 1px solid var(--line);
+  }
+  .ask {
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 18px 16px;
+  }
+  a {
+    color: var(--accent);
+  }
+</style>
+<main>
+  <section>
+    <h1 class="type-display">Zefxi, one plan</h1>
+    <p class="type-label lede">Shared interests become plans. The plan and your research, joined.</p>
+  </section>
+
+  <section>
+    <h2 class="type-section">The choices</h2>
+    <ol class="rows steps type-label">
+      <li><span>Friends stay. No “plan or friend?” question</span><span class="who type-caption">Plans first, People one tap away</span><span class="note type-caption">Why: no app we found asks it. Choosing “a friend” can feel like saying you are lonely.</span></li>
+      <li><span>Sign-up asks four things and an email</span><span class="who type-caption">interests, first name, birthday, area</span><span class="note type-caption">Why: people get in fast. The rest is optional, under “You can change this later”.</span></li>
+      <li><span>No promise of “65 seconds” yet</span><span class="who type-caption">“about a minute”, once timed</span><span class="note type-caption">Why: a promise that runs over loses the people it drew in. Time real people first.</span></li>
+      <li><span>A plan happens once, unless its organiser repeats it</span><span class="who type-caption">your decision, 9 December</span><span class="note type-caption">Why: repeating is a choice, for example weekly. It is never the default.</span></li>
+      <li><span>Three real plans to start, each set to repeat weekly</span><span class="who type-caption">one day, one place each</span><span class="note type-caption">Why: with few members, a choice of dates splits them. One slot gathers them.</span></li>
+      <li><span>No voting on day, time or place</span><span class="who type-caption">whoever runs the plan sets it</span><span class="note type-caption">Why: polls take days, and the organiser’s choice wins anyway.</span></li>
+      <li><span>A plan goes ahead at four people</span><span class="who type-caption">by hand at first</span><span class="note type-caption">Why: it guards against an empty table without offering several dates.</span></li>
+      <li><span>A named person at each plan, every week</span><span class="who type-caption">the open question</span><span class="note type-caption">Why: fewer than half who say yes turn up, and fewer than 1 in 100 start a plan unasked.</span></li>
+      <li><span>Members add more</span><span class="who type-caption">a fourth plan from February</span><span class="note type-caption">Why: it grows what people pick. A plan that fills twice splits in two.</span></li>
+      <li><span>Two or three places, asked in person</span><span class="who type-caption">no emails now</span><span class="note type-caption">Why: no evidence was found that cold emails to cafés work, and a first email to a sole trader needs their consent.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 class="type-section">Where the two differed, settled</h2>
+    <ul class="rows type-label">
+      <li><span>Places: free until the 20th guest, then £19 a month</span><span class="who type-caption">kept</span><span class="note type-caption">Why it stays: Meetup failed charging per person brought in. Ours is one flat monthly price, never per guest, and it is named on the first day.</span></li>
+      <li><span>The same slot every week</span><span class="who type-caption">a choice, not the default</span><span class="note type-caption">Why: you decided it, and weekly events were found to stop recurring when forced. The first three choose weekly; the time reads “from 7”, since a strict start can make leisure feel like work.</span></li>
+      <li><span>A person at each plan</span><span class="who type-caption">kept</span><span class="note type-caption">Why it stays: Timeleft began with nobody there, but on paid adverts and a fee. We spend nothing, so the first plans need someone people know.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="type-section">When</h2>
+    <ul class="rows type-label">
+      <li><span>You OK the plans; the app changes are drawn</span><span class="who type-caption">by 20 December</span></li>
+      <li><span>Release 18, on your OK</span><span class="who type-caption">21 December to 10 January</span></li>
+      <li><span>The three plans run every week</span><span class="who type-caption">from 11 January</span></li>
+      <li><span>Two or three places asked, in person</span><span class="who type-caption">from 18 January</span></li>
+      <li><span>A fourth plan</span><span class="who type-caption">from 1 February</span></li>
+      <li><span>Count, and decide what is next</span><span class="who type-caption">8 to 28 March</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="type-section">It works if</h2>
+    <ul class="rows type-label">
+      <li><span>Four people arrive at each plan</span><span class="who type-caption"></span></li>
+      <li><span>Three in ten newcomers come back</span><span class="who type-caption">within four weeks</span></li>
+      <li><span>Three plans are started by people you did not ask</span><span class="who type-caption">by 19 March</span></li>
+    </ul>
+  </section>
+
+  <section class="ask">
+    <h2 class="type-section">Who is at each first plan, every week?</h2>
+    <ol class="type-label">
+      <li>You at one, and a friend you name at each of the others</li>
+      <li>Three people you name; you visit</li>
+      <li>Organisers who already meet weekly, asked by you in person</li>
+    </ol>
+    <p class="type-caption why">The three proposed: a Saturday run in Hyde Park, a board-game evening, a language evening.</p>
+  </section>
+
+  <section>
+    <p class="type-caption sub">Not found by the research: any direct test of voting or flexible dates among strangers, or of a venue price like £19. The evidence and sources are on private project records (reference redacted).</p>
+  </section>
+</main>
+
+</body></html>

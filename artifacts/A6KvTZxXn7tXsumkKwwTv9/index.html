@@ -1,0 +1,218 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Zefxi plan</title>
+
+<style>
+@font-face { font-family: 'ZefxiBrand'; src: url(assets/font-5fcf12a9b5b175ca.ttf) format('truetype'); font-weight: 300; font-style: normal; }
+@font-face { font-family: 'ZefxiUi'; src: url(assets/font-6383bd9f81e56d61.ttf) format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'ZefxiUi'; src: url(assets/font-d846bf4ff042a2d9.ttf) format('truetype'); font-weight: 300; font-style: normal; }
+* { font-optical-sizing: none; font-synthesis: none; }
+h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, figure, figcaption, blockquote, small, button, input, select, textarea, label, th, td, caption { font: inherit; margin: 0; }
+body { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 21px; font-weight: 400; letter-spacing: 0px; }
+.type-display { font-family: ZefxiBrand, serif; font-size: 26px; line-height: 30px; font-weight: 300; letter-spacing: 0px; }
+.type-section { font-family: ZefxiBrand, serif; font-size: 19px; line-height: 24px; font-weight: 300; letter-spacing: 0px; }
+.type-read { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0px; }
+.type-body { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 21px; font-weight: 400; letter-spacing: 0px; }
+.type-label { font-family: ZefxiUi, sans-serif; font-size: 14px; line-height: 19px; font-weight: 400; letter-spacing: 0px; }
+.type-caption { font-family: ZefxiUi, sans-serif; font-size: 12px; line-height: 16px; font-weight: 300; letter-spacing: 0px; }
+.type-fine { font-family: ZefxiUi, sans-serif; font-size: 11px; line-height: 15px; font-weight: 300; letter-spacing: 0px; }
+</style>
+<style>
+  
+  :root {
+    --paper: #faf9f5;
+    --card: #ffffff;
+    --ink: #141413;
+    --soft: #4a4945;
+    --faint: #706f69;
+    --line: #e4e2da;
+    --accent: #a55f40;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --paper: #2b2a27;
+      --card: #35342f;
+      --ink: #f5f4ef;
+      --soft: #c2c0b6;
+      --faint: #a8a69d;
+      --line: #4a4843;
+      --accent: #e08a6b;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme='dark'] {
+    --paper: #2b2a27;
+    --card: #35342f;
+    --ink: #f5f4ef;
+    --soft: #c2c0b6;
+    --faint: #a8a69d;
+    --line: #4a4843;
+    --accent: #e08a6b;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    padding-block: 40px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lede {
+    color: var(--soft);
+  }
+  .rows {
+    list-style: none;
+    padding: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .rows li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 13px 16px;
+  }
+  .rows li + li {
+    border-top: 1px solid var(--line);
+  }
+  .rows .who {
+    color: var(--faint);
+    text-align: right;
+  }
+  .rows .note {
+    grid-column: 1 / -1;
+    color: var(--faint);
+  }
+  .steps {
+    counter-reset: n;
+  }
+  .steps li {
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+  }
+  .steps li::before {
+    counter-increment: n;
+    content: counter(n);
+    color: var(--accent);
+  }
+  .steps .note {
+    grid-column: 2 / -1;
+  }
+  .ask ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.ask { gap: 14px; }
+.pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .pair > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .sub {
+    color: var(--faint);
+  }
+  .scroll {
+    overflow-x: auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    padding: 11px 16px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  th:first-child,
+  td:first-child {
+    text-align: left;
+  }
+  thead th {
+    color: var(--faint);
+  }
+  tbody tr {
+    border-top: 1px solid var(--line);
+  }
+  .ask {
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 18px 16px;
+  }
+  a {
+    color: var(--accent);
+  }
+</style>
+<main>
+  <section>
+    <h1 class="type-display">Zefxi plan</h1>
+    <p class="type-label lede">Shared interests become plans. Five choices, and why.</p>
+  </section>
+
+  <section>
+    <h2 class="type-section">The five choices</h2>
+    <ol class="rows steps type-label">
+      <li><span>Friends stay. No “plan or friend?” question</span><span class="who type-caption">Plans first, People one tap away</span><span class="note type-caption">Why: no app we found asks it. Choosing “a friend” can feel like saying you are lonely.</span></li>
+      <li><span>Sign-up asks four things and an email</span><span class="who type-caption">interests, first name, birthday, area</span><span class="note type-caption">Why: people get in fast. The rest is optional, under “You can change this later”.</span></li>
+      <li><span>Three real weekly plans to start</span><span class="who type-caption">a run, board games, languages</span><span class="note type-caption">Why: fewer than half who say yes to a free plan turn up, and fewer than 1 in 100 start one. The first plans must bring their own people.</span></li>
+      <li><span>Members add more</span><span class="who type-caption">a fourth plan from February</span><span class="note type-caption">Why: it grows what people pick. A plan that fills twice splits in two.</span></li>
+      <li><span>Two or three places, free until their 20th guest</span><span class="who type-caption">then £19 a month</span><span class="note type-caption">Why: a busy place reaches 20 guests in about a month, a quiet one in about five. Counting guests is fairer than two months.</span></li>
+    </ol>
+    <p class="type-caption sub">Each of the three plans starts with three to five people you know, or a real organiser.</p>
+  </section>
+
+  <section>
+    <h2 class="type-section">When</h2>
+    <ul class="rows type-label">
+      <li><span>You OK the plans; the app changes are drawn</span><span class="who type-caption">by 20 December</span></li>
+      <li><span>Release 18, on your OK</span><span class="who type-caption">21 December to 10 January</span></li>
+      <li><span>The three plans run every week</span><span class="who type-caption">from 11 January</span></li>
+      <li><span>Two or three places asked, in person</span><span class="who type-caption">from 18 January</span></li>
+      <li><span>A fourth plan</span><span class="who type-caption">from 1 February</span></li>
+      <li><span>Count, and decide what is next</span><span class="who type-caption">8 to 28 March</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="type-section">It works if</h2>
+    <ul class="rows type-label">
+      <li><span>Four people arrive at each plan</span><span class="who type-caption"></span></li>
+      <li><span>Three in ten newcomers come back</span><span class="who type-caption">within four weeks</span></li>
+      <li><span>Three plans are started by people you did not ask</span><span class="who type-caption">by 19 March</span></li>
+    </ul>
+  </section>
+
+  <section class="ask">
+    <h2 class="type-section">The three plans: yes, or swap one?</h2>
+    <ol class="type-label">
+      <li>A Saturday run in Hyde Park</li>
+      <li>A board-game evening</li>
+      <li>A language evening</li>
+    </ol>
+  </section>
+
+  <section>
+    <p class="type-caption sub">The evidence and sources are on private project records (reference redacted). No trustworthy ranking of London’s interests was found; the three were chosen for fit.</p>
+  </section>
+</main>
+
+</body></html>
